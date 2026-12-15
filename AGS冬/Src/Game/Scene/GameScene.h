@@ -35,12 +35,13 @@ private:
 	static constexpr float STUDIO_COLOR_GREEN = 0.02f;
 	static constexpr float STUDIO_COLOR_BLUE = 0.05f;
 
-	// プレイヤーの当たり判定（m）
-	// 番組のテレビ（床の奥に置き、画面を少し上へ向ける）
-	static constexpr float TV_SCREEN_BOTTOM_Y = -3.2f;	// 画面の下のふちの高さ（m。床の面が 0）
-	static constexpr float TV_SCREEN_BOTTOM_Z = 15.0f;	// 画面の下のふちの奥行き（m）
+	// 番組のテレビ（床の奥の上の方に置き、画面を少し下へ向ける。3 人称のカメラから見上げる形になるので）
+	static constexpr float TV_SCREEN_BOTTOM_Y = -1.2f;	// 画面の下のふちの高さ（m。床の面が 0）
+	static constexpr float TV_SCREEN_BOTTOM_Z = 16.5f;	// 画面の下のふちの奥行き（m）
 	static constexpr float TV_SCALE = 0.009f;			// テレビの大きさ（モデルは cm）
-	static constexpr float TV_TILT = 15.0f;				// 後ろへ倒す角度（度）
+	static constexpr float TV_TILT = -8.0f;				// 倒す角度（度。+ で後ろへ倒して画面を上へ、- で前へ倒して画面を下へ向ける）
+
+	// プレイヤーの当たり判定（m）
 
 	static constexpr float PLAYER_RADIUS = 0.35f;
 	static constexpr float PLAYER_HEIGHT = 1.2f;

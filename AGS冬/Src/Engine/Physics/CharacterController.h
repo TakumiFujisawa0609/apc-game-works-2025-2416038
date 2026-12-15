@@ -86,7 +86,7 @@ public:
 	float GetHeight() const;
 
 	/// <summary>
-	/// 高さを設定する
+	/// 高さを設定する（カプセルの中心も高さの半分に合わせ、足元が Transform の位置にくるようにする）
 	/// </summary>
 	/// <param name="height">高さ</param>
 	void SetHeight(float height);

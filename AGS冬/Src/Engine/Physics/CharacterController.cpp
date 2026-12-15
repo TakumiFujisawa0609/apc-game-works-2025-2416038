@@ -45,7 +45,10 @@ void CharacterController::OnInspectorGUI()
 #ifdef USE_DEBUG_TOOLS
 	ImGui::DragFloat3("中心", &center_.x, 0.01f);
 	ImGui::DragFloat("半径", &radius_, 0.01f, 0.05f, 5.0f);
-	ImGui::DragFloat("高さ", &height_, 0.01f, 0.1f, 10.0f);
+	if (ImGui::DragFloat("高さ", &height_, 0.01f, 0.1f, 10.0f))
+	{
+		SetHeight(height_);
+	}
 	ImGui::SliderFloat("坂の上限(度)", &slopeLimit_, 0.0f, 89.0f);
 	ImGui::DragFloat("段差の高さ", &stepOffset_, 0.01f, 0.0f, 2.0f);
 
@@ -220,6 +223,9 @@ float CharacterController::GetHeight() const
 void CharacterController::SetHeight(float height)
 {
 	height_ = height;
+	// 中心を高さの半分に置き直す（置き直さないと、作ったときの高さの半分のままになり、
+	// 低くしたぶんだけカプセルの下端が足元より上にずれて、見た目が地面に埋まる）
+	center_.y = height_ * 0.5f;
 }
 
 float CharacterController::GetSlopeLimit() const
