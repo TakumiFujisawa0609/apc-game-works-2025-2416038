@@ -92,8 +92,14 @@ private:
 	// 危険の色合いに変わるのにかける時間（秒）
 	static constexpr float DANGER_FADE_TIME = 2.0f;
 
-	// 終わってから結果のメニューを出すまでの時間（秒）
+	// クリアしてから結果のメニューを出すまでの時間（秒）
 	static constexpr float RESULT_DELAY = 2.5f;
+
+	// ゲームオーバーで、やられた動きの終わりを待つ最大の時間（秒。動きが無い・止まったときの保険。やられた動きは約 4.6 秒）
+	static constexpr float DEATH_WAIT_MAX_TIME = 6.0f;
+
+	// ゲームオーバーで、暗くし始めてからメニューを出すまでの時間（秒。HUD が暗くしきる 0.6 秒より少し後）
+	static constexpr float RESULT_MENU_DELAY_AFTER_DIM = 0.8f;
 
 	/// <summary>
 	/// 状態を変える
@@ -137,4 +143,6 @@ private:
 	int lastCountdown_ = -1;
 	bool hasAnnouncedDanger_ = false;
 	bool isResultShown_ = false;
+	bool isDimStarted_ = false;	// ゲームオーバーで、画面を暗くし始めたか
+	float dimTimer_ = 0.0f;		// 暗くし始めてからの時間（秒）
 };

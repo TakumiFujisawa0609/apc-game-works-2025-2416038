@@ -184,6 +184,15 @@ void GameHud::Update()
 	messageText_->SetAnchoredPosition(Vector2(0.0f, MESSAGE_Y + MESSAGE_DROP_DISTANCE * drop * drop));
 	messageText_->SetColor(messageColor_.WithAlpha(alpha));
 	subMessageText_->SetColor(Color::WHITE.WithAlpha(alpha));
+
+	// ゲームオーバー：画面をだんだん暗くして、結果の文字を浮かび上がらせる
+	if (resultFadeTimer_ >= 0.0f)
+	{
+		resultFadeTimer_ += deltaTime;
+		const float rate = Mathf::Clamp01(resultFadeTimer_ / RESULT_FADE_TIME);
+		resultOverlay_->SetColor(Color::BLACK.WithAlpha(GAME_OVER_OVERLAY_ALPHA * rate));
+		resultText_->SetColor(resultTextColor_.WithAlpha(resultTextColor_.a * rate));
+	}
 }
 
 void GameHud::SetHp(int hp)
@@ -237,4 +246,12 @@ void GameHud::ShowResult(bool isClear)
 	resultText_->SetText(isClear ? "GAME CLEAR" : "GAME OVER");
 	resultText_->SetEnabled(true);
 	resultOverlay_->SetEnabled(!isClear);
+	if (!isClear)
+	{
+		// ゲームオーバーは、暗い四角と文字を透明から始めて、だんだん濃くする（Update で進める）
+		resultTextColor_ = resultText_->GetColor();
+		resultFadeTimer_ = 0.0f;
+		resultOverlay_->SetColor(Color::BLACK.WithAlpha(0.0f));
+		resultText_->SetColor(resultTextColor_.WithAlpha(0.0f));
+	}
 }

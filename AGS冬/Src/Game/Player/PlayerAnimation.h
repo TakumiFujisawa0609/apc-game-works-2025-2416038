@@ -53,6 +53,12 @@ public:
 	/// </summary>
 	void ClearOverride();
 
+	/// <summary>
+	/// PlayOverride で決めた動きを最後まで再生し終えたか（ループする動きは終わらないので false）
+	/// </summary>
+	/// <returns>再生し終えたなら true（動きのクリップが無いときも true）</returns>
+	bool IsOverrideFinished() const;
+
 private:
 	// 動きを探すときの名前の一部（小文字）
 	static constexpr std::array<const char*, static_cast<int>(PLAYER_MOTION::COUNT)> CLIP_KEYWORDS =

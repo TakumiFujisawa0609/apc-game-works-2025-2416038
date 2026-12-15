@@ -113,6 +113,9 @@ private:
 	// ゲームオーバーで画面を暗くする濃さ（旧版の 150 / 255）
 	static constexpr float GAME_OVER_OVERLAY_ALPHA = 150.0f / 255.0f;
 
+	// ゲームオーバーで画面を暗くするのにかける時間（秒）
+	static constexpr float RESULT_FADE_TIME = 0.6f;
+
 	// 結果の暗い四角の描く順番（3D の上・結果のメニューの下）
 	static constexpr int RESULT_OVERLAY_SORTING_ORDER = 50;
 
@@ -139,6 +142,8 @@ private:
 	Text* subMessageText_ = nullptr;
 	Text* resultText_ = nullptr;
 	Image* resultOverlay_ = nullptr;
+	Color resultTextColor_ = Color::WHITE;	// 結果の文字の元の色（だんだん濃くするので覚えておく）
+	float resultFadeTimer_ = -1.0f;			// 暗くし始めてからの時間（秒。暗くしていなければ -1）
 
 	int hp_ = 0;
 	float heartBlinkTimer_ = 0.0f;

@@ -234,10 +234,9 @@ void GameFlow::ChangeState(GAME_STATE state)
 			context_.grid->SetDanger(1.0f);
 			context_.grid->SetGlitch(0.6f);
 		}
-		if (context_.hud != nullptr)
-		{
-			context_.hud->ShowResult(false);
-		}
+		// 結果（暗くする・GAME OVER・メニュー）は、やられた動きを見せ終わってから UpdateFinished で出す
+		isDimStarted_ = false;
+		dimTimer_ = 0.0f;
 		Debug::Log("ゲームオーバー（" + std::to_string(elapsedTime_) + " 秒）");
 		break;
 	}
@@ -300,8 +299,38 @@ void GameFlow::UpdatePlaying(float deltaTime)
 
 void GameFlow::UpdateFinished(float deltaTime)
 {
-	(void)deltaTime;
-	if (isResultShown_ || stateTimer_ < RESULT_DELAY)
+	if (isResultShown_)
+	{
+		return;
+	}
+
+	if (state_ == GAME_STATE::GAME_OVER)
+	{
+		// 1. やられた動きを最後まで見せる（動きが無い・長すぎるときは、決めた時間で先へ進む）
+		if (!isDimStarted_)
+		{
+			const bool isAnimationDone = context_.animation == nullptr || context_.animation->IsOverrideFinished();
+			if (!isAnimationDone && stateTimer_ < DEATH_WAIT_MAX_TIME)
+			{
+				return;
+			}
+			// 2. 画面を暗くして「GAME OVER」を出す
+			isDimStarted_ = true;
+			dimTimer_ = 0.0f;
+			if (context_.hud != nullptr)
+			{
+				context_.hud->ShowResult(false);
+			}
+			return;
+		}
+		// 3. 暗くなりきったら、メニューを出す
+		dimTimer_ += deltaTime;
+		if (dimTimer_ < RESULT_MENU_DELAY_AFTER_DIM)
+		{
+			return;
+		}
+	}
+	else if (stateTimer_ < RESULT_DELAY)
 	{
 		return;
 	}

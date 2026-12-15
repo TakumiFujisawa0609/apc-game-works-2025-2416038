@@ -45,7 +45,8 @@ namespace
 
 	// 結果のメニューの大きさ（基準解像度の単位）
 	constexpr float RESULT_MENU_WIDTH = 460.0f;
-	constexpr float RESULT_MENU_HEIGHT = 260.0f;
+	// 見出し 72 + 余白 16 + 2 行（46 × 2）+ 下の説明と案内 76 + 余白 8 = 264 より高くして、2 つとも並べて見せる
+	constexpr float RESULT_MENU_HEIGHT = 290.0f;
 
 	// 結果のメニューの描く順番（HUD より上）
 	constexpr int RESULT_MENU_SORTING_ORDER = 90;
@@ -195,7 +196,7 @@ UIMenu* GameScene::CreateResultMenu(Transform* parent)
 	menu->SetAnchor(Vector2(0.5f, 0.3f));
 	menu->SetSize(Vector2(RESULT_MENU_WIDTH, RESULT_MENU_HEIGHT));
 	menu->SetSortingOrder(RESULT_MENU_SORTING_ORDER);
-	menu->SetHintText("↑↓：選択　Enter / A：決定");
+	menu->SetHintText("↑↓・マウス：選択　Enter / A・クリック：決定");
 	menu->SetSounds(GameAudio::CreateMenuSounds(owner));
 
 	const int page = menu->AddPage("結果");

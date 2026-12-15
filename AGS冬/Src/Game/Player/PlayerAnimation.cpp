@@ -112,6 +112,25 @@ void PlayerAnimation::ClearOverride()
 	isOverridden_ = false;
 }
 
+bool PlayerAnimation::IsOverrideFinished() const
+{
+	if (!isOverridden_ || animator_ == nullptr)
+	{
+		return false;
+	}
+	// クリップが無ければ、待っても何も起きないので終わったことにする
+	if (!isResolved_ || clipIndices_[static_cast<int>(overrideMotion_)] < 0)
+	{
+		return true;
+	}
+	// まだ切り替わっていない（前の動きの「終わり」を見ない。切り替えは LateUpdate）
+	if (!hasPlayed_ || playingMotion_ != overrideMotion_)
+	{
+		return false;
+	}
+	return !IsLoopMotion(overrideMotion_) && animator_->IsFinished();
+}
+
 bool PlayerAnimation::ResolveClips()
 {
 	const int clipCount = animator_->GetClipCount();

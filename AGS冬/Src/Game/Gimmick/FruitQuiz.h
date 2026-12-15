@@ -84,8 +84,9 @@ private:
 	// 正解のパネルを光らせる色と時間（秒）
 	static constexpr float SAFE_FLASH_TIME = 0.6f;
 
-	// 画面の真ん中に出す文字の時間（秒。床を隠すので短くする）
-	static constexpr float MESSAGE_TIME = 1.0f;
+	// 画面の上に出す文字の時間（秒）。3 人称では床を隠さないので、読める長さにする
+	static constexpr float MEMORIZE_MESSAGE_TIME = 2.5f;	// 「果物の場所を覚えて！」
+	static constexpr float ANSWER_MESSAGE_TIME = 2.0f;	// 「どこだった？」
 
 	// 入れ替えを行う、覚える時間の割合
 	static constexpr float SHUFFLE_PROGRESS = 0.55f;

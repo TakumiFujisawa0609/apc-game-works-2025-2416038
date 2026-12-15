@@ -96,7 +96,7 @@ void FruitQuiz::Start()
 	}
 	if (context_.hud != nullptr)
 	{
-		context_.hud->ShowMessage("QUIZ!", Color(MESSAGE_RED, MESSAGE_GREEN, MESSAGE_BLUE), MESSAGE_TIME, "果物の場所を覚えて！");
+		context_.hud->ShowMessage("QUIZ!", Color(MESSAGE_RED, MESSAGE_GREEN, MESSAGE_BLUE), MEMORIZE_MESSAGE_TIME, "果物の場所を覚えて！");
 	}
 }
 
@@ -144,7 +144,7 @@ void FruitQuiz::OnActivate()
 	if (context_.hud != nullptr)
 	{
 		// 大きい文字のフォント（funwari）には漢字が少ないので、かなで書く
-		context_.hud->ShowMessage("どこだった？", Color(MESSAGE_RED, MESSAGE_GREEN, MESSAGE_BLUE), MESSAGE_TIME, "テレビと同じ果物があったパネルへ！");
+		context_.hud->ShowMessage("どこだった？", Color(MESSAGE_RED, MESSAGE_GREEN, MESSAGE_BLUE), ANSWER_MESSAGE_TIME, "テレビと同じ果物があったパネルへ！");
 	}
 	if (context_.sound != nullptr)
 	{
