@@ -1,218 +1,931 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="ソース ファイル">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Src">
+      <UniqueIdentifier>{823868cd-6df6-46d0-84b9-05cebd48cc81}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ヘッダー ファイル">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="Src\Engine">
+      <UniqueIdentifier>{2ab15828-5bae-47c7-ae0f-6c1fd060eacb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="リソース ファイル">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Src\Engine\Animation">
+      <UniqueIdentifier>{965ebb8c-e51f-4028-a5a1-8e0ba5d4a785}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Audio">
+      <UniqueIdentifier>{86c571d0-210c-4d83-96b5-6df36b03612f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Core">
+      <UniqueIdentifier>{3ebe5ad6-46e9-452c-9678-4f258509517c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Debug">
+      <UniqueIdentifier>{f1bee5e8-71ea-415f-b82f-836e660717a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Input">
+      <UniqueIdentifier>{aab2f76e-a4d4-484d-b2a5-1f571bb3edeb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Math">
+      <UniqueIdentifier>{168d9e35-05dc-4fd7-99da-e1be8360b84b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Physics">
+      <UniqueIdentifier>{c6ccbead-41b0-4fd4-9169-9a63cc5cc46f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Rendering">
+      <UniqueIdentifier>{1993363f-d687-4def-91f8-addfdf805c5a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Scene">
+      <UniqueIdentifier>{98e8315b-b0b9-4b8b-86a4-d83090b5b396}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Shader">
+      <UniqueIdentifier>{48f8df55-72c3-4459-b270-c3f56b89f320}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Shader\PostEffect">
+      <UniqueIdentifier>{e4d10d4b-3af8-4f68-af05-3146d91bc2aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\Spatial">
+      <UniqueIdentifier>{6e96351c-4f94-48ad-8a61-74bdb6a73384}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Engine\UI">
+      <UniqueIdentifier>{e6d319dc-a715-41aa-b6c2-42f8ebf33a32}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game">
+      <UniqueIdentifier>{df5580fd-0bf1-4298-b204-8d431e879158}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Audio">
+      <UniqueIdentifier>{4ea8f43d-11cf-477d-b041-6cc1e2e8a65e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Camera">
+      <UniqueIdentifier>{9f75a8f0-0ac9-4af9-9c92-3b17e4c11e14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Common">
+      <UniqueIdentifier>{089f65fb-5f0c-4090-b8eb-1dc2aa5fdabf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Director">
+      <UniqueIdentifier>{dd8c32cd-fcf1-489f-a7b8-496da8abf22c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Effect">
+      <UniqueIdentifier>{c5696615-7f30-4d61-bde5-161ef02d3b9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Flow">
+      <UniqueIdentifier>{00d9f493-e2ed-4e59-9962-8becdee63faa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Gimmick">
+      <UniqueIdentifier>{50191fc1-dede-4a40-9d37-58a32133af59}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Player">
+      <UniqueIdentifier>{2346f0d2-248d-4cba-9a5c-5aa52983fe23}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Scene">
+      <UniqueIdentifier>{3521ee5f-1648-4c37-b18d-15202b3de8c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Settings">
+      <UniqueIdentifier>{73e999f8-34af-4a17-bd43-20dbe484ed3b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Shader">
+      <UniqueIdentifier>{27e2c85a-b52e-4cb7-a374-1f3ddb034465}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Stage">
+      <UniqueIdentifier>{09aa4050-a688-47a6-b32c-46f8ce5246d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\Title">
+      <UniqueIdentifier>{7621544b-6687-4a64-9e4a-a2853aa7527f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Game\UI">
+      <UniqueIdentifier>{ee9b21a9-8b8f-48cb-a752-c27fcc158762}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty">
+      <UniqueIdentifier>{06671b3b-b14e-429b-a161-bfb7d9deacf1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\imgui">
+      <UniqueIdentifier>{68d94735-3e36-4098-a174-75f6c0d1f1b5}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Src\Scene\GameScene.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClCompile Include="Src\Engine\Animation\AnimationClip.cpp">
+      <Filter>Src\Engine\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Animation\Animator.cpp">
+      <Filter>Src\Engine\Animation</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Audio\AudioClip.cpp">
+      <Filter>Src\Engine\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Audio\AudioMixer.cpp">
+      <Filter>Src\Engine\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Audio\AudioSource.cpp">
+      <Filter>Src\Engine\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\Application.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\Cursor.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\Input.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\Resources.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\Screen.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\TextEncoding.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Core\Time.cpp">
+      <Filter>Src\Engine\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\Debug.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\DebugManager.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\HierarchyWindow.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\ImGuiLayer.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\InspectorWindow.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\LogWindow.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Debug\ShaderWindow.cpp">
+      <Filter>Src\Engine\Debug</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Input\InputActionMap.cpp">
+      <Filter>Src\Engine\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Input\InputBinding.cpp">
+      <Filter>Src\Engine\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Bounds.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Color.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Frustum.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Mathf.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Plane.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Quaternion.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Vector2.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Math\Vector3.cpp">
+      <Filter>Src\Engine\Math</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\BoxCollider.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\CapsuleCollider.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\CharacterController.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\Collider.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\CollisionLayer.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\Geometry.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\Narrowphase.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\Physics.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\PhysicsWorld.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Physics\SphereCollider.cpp">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Bloom.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Camera.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\ColorAdjustments.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\ConstantBuffer.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Gizmos.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Graphics.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Light.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Material.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Mesh.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\MeshRenderer.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Model.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\PostEffect.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\PrimitiveMesh.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\PrimitiveRenderer.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Renderer.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\RenderPipeline.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\RenderQueue.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\RenderWorld.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Shader.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\ShaderPostEffect.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\ShaderReflection.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\SpriteRenderer.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Rendering\Vignette.cpp">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Scene\Component.cpp">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Scene\GameObject.cpp">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Scene\Scene.cpp">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Scene\SceneManager.cpp">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Scene\Transform.cpp">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Spatial\DynamicAabbTree.cpp">
+      <Filter>Src\Engine\Spatial</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\UI\Image.cpp">
+      <Filter>Src\Engine\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\UI\Text.cpp">
+      <Filter>Src\Engine\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\UI\UIDraw.cpp">
+      <Filter>Src\Engine\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\UI\UIElement.cpp">
+      <Filter>Src\Engine\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\UI\UIMenu.cpp">
+      <Filter>Src\Engine\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\UI\UINavigation.cpp">
+      <Filter>Src\Engine\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Audio\GameAudio.cpp">
+      <Filter>Src\Game\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Camera\ArenaCamera.cpp">
+      <Filter>Src\Game\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Camera\CameraOrbit.cpp">
+      <Filter>Src\Game\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Common\BlobShadow.cpp">
+      <Filter>Src\Game\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Common\GameInput.cpp">
+      <Filter>Src\Game\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Common\GameLayer.cpp">
+      <Filter>Src\Game\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Director\GameDirector.cpp">
+      <Filter>Src\Game\Director</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Director\TimelineEvent.cpp">
+      <Filter>Src\Game\Director</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Effect\DamageEffect.cpp">
+      <Filter>Src\Game\Effect</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Flow\GameFlow.cpp">
+      <Filter>Src\Game\Flow</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\DischargePanel.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\FallingWeight.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\FruitQuiz.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\Gimmick.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\GimmickSpawner.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\LaserPillar.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\LightWall.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\RollingBall.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Gimmick\SweepLaser.cpp">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Player\PlayerAnimation.cpp">
+      <Filter>Src\Game\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Player\PlayerController.cpp">
+      <Filter>Src\Game\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Player\PlayerFigure.cpp">
+      <Filter>Src\Game\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Player\PlayerHealth.cpp">
+      <Filter>Src\Game\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Scene\GameScene.cpp">
+      <Filter>Src\Game\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Scene\TitleScene.cpp">
+      <Filter>Src\Game\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Settings\GameSettings.cpp">
+      <Filter>Src\Game\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Settings\SettingsManager.cpp">
+      <Filter>Src\Game\Settings</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Stage\Panel.cpp">
+      <Filter>Src\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Stage\PanelGrid.cpp">
+      <Filter>Src\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Stage\StudioLights.cpp">
+      <Filter>Src\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Stage\TvScreen.cpp">
+      <Filter>Src\Game\Stage</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\Title\WaypointPatrol.cpp">
+      <Filter>Src\Game\Title</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\ControlsHint.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\GameFont.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\GameHud.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\LoadingScreen.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\PauseMenu.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\SettingsMenu.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Game\UI\TitleMenu.cpp">
+      <Filter>Src\Game\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Main.cpp">
+      <Filter>Src</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_demo.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_draw.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_impl_dx11.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_impl_win32.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_tables.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+    <ClCompile Include="ThirdParty\imgui\imgui_widgets.cpp">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Src\Engine\Animation\AnimationClip.h">
+      <Filter>Src\Engine\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Scene\SceneBase.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Animation\Animator.h">
+      <Filter>Src\Engine\Animation</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Actor\Player.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Audio\AudioClip.h">
+      <Filter>Src\Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Manager\SceneManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Audio\AudioMixer.h">
+      <Filter>Src\Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Audio\AudioSource.h">
+      <Filter>Src\Engine\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Manager\Camera.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\Application.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Stage\StageBase.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\Cursor.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\AnimationController.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\EngineConfig.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Utility\MatrixUtility.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\Input.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Utility\AsoUtility.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\Resources.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\Quaternion.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\Screen.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\Vector2.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\TextEncoding.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Manager\InputManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Core\Time.h">
+      <Filter>Src\Engine\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\Fader.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\Debug.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\main.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\DebugManager.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Grid.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\HierarchyWindow.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Scene\TitleScene.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\ImGuiLayer.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Actor\ActorBase.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\InspectorWindow.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Stage\Panel.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\LogWindow.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Manager\StageManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Debug\ShaderWindow.h">
+      <Filter>Src\Engine\Debug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\FpsController.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Input\InputActionMap.h">
+      <Filter>Src\Engine\Input</Filter>
     </ClInclude>
-    <ClInclude Include="Src\UI\HpManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Input\InputBinding.h">
+      <Filter>Src\Engine\Input</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Gimmick\GimmickBase.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Bounds.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Manager\GimmickManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Color.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\Timer.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Frustum.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Gimmick\GimmickLaser.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Mathf.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Manager\SoundManager.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Plane.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Common\Collision.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Quaternion.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Gimmick\GimmickFalling.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Vector2.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Gimmick\GimmickQuiz.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Math\Vector3.h">
+      <Filter>Src\Engine\Math</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Scene\TutorialScene.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Physics\BoxCollider.h">
+      <Filter>Src\Engine\Physics</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Object\Stage\Monitor.h">
-      <Filter>ヘッダー ファイル</Filter>
+    <ClInclude Include="Src\Engine\Physics\CapsuleCollider.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\CharacterController.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\Collider.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\CollisionFlags.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\CollisionLayer.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\CollisionShape.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\Geometry.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\Narrowphase.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\Physics.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\PhysicsWorld.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\RaycastHit.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Physics\SphereCollider.h">
+      <Filter>Src\Engine\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Bloom.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Camera.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\ColorAdjustments.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\ConstantBuffer.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\DrawCommand.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Gizmos.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Graphics.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Light.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Material.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Mesh.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\MeshRenderer.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\MeshVertex.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Model.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\PostEffect.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\PrimitiveMesh.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\PrimitiveRenderer.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Renderer.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\RenderPipeline.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\RenderQueue.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\RenderState.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\RenderView.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\RenderWorld.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Shader.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\ShaderPostEffect.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\ShaderProperty.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\ShaderReflection.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\ShaderTextureSlot.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\SpriteRenderer.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Rendering\Vignette.h">
+      <Filter>Src\Engine\Rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Scene\Component.h">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Scene\GameObject.h">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Scene\Scene.h">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Scene\SceneManager.h">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Scene\Transform.h">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Spatial\DynamicAabbTree.h">
+      <Filter>Src\Engine\Spatial</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\UI\Image.h">
+      <Filter>Src\Engine\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\UI\Text.h">
+      <Filter>Src\Engine\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\UI\UIDraw.h">
+      <Filter>Src\Engine\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\UI\UIElement.h">
+      <Filter>Src\Engine\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\UI\UIMenu.h">
+      <Filter>Src\Engine\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\UI\UINavigation.h">
+      <Filter>Src\Engine\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Audio\GameAudio.h">
+      <Filter>Src\Game\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Camera\ArenaCamera.h">
+      <Filter>Src\Game\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Camera\CameraOrbit.h">
+      <Filter>Src\Game\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Common\BlobShadow.h">
+      <Filter>Src\Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Common\GameInput.h">
+      <Filter>Src\Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Common\GameLayer.h">
+      <Filter>Src\Game\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Director\GameDirector.h">
+      <Filter>Src\Game\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Director\TimelineEvent.h">
+      <Filter>Src\Game\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Effect\DamageEffect.h">
+      <Filter>Src\Game\Effect</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Flow\GameFlow.h">
+      <Filter>Src\Game\Flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\DischargePanel.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\FallingWeight.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\FruitQuiz.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\Gimmick.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\GimmickSpawner.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\LaserPillar.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\LightWall.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\RollingBall.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Gimmick\SweepLaser.h">
+      <Filter>Src\Game\Gimmick</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Player\PlayerAnimation.h">
+      <Filter>Src\Game\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Player\PlayerController.h">
+      <Filter>Src\Game\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Player\PlayerFigure.h">
+      <Filter>Src\Game\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Player\PlayerHealth.h">
+      <Filter>Src\Game\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Scene\GameScene.h">
+      <Filter>Src\Game\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Scene\TitleScene.h">
+      <Filter>Src\Game\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Settings\GameSettings.h">
+      <Filter>Src\Game\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Settings\SettingsManager.h">
+      <Filter>Src\Game\Settings</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Stage\Panel.h">
+      <Filter>Src\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Stage\PanelGrid.h">
+      <Filter>Src\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Stage\StudioLights.h">
+      <Filter>Src\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Stage\TvScreen.h">
+      <Filter>Src\Game\Stage</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\Title\WaypointPatrol.h">
+      <Filter>Src\Game\Title</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\ControlsHint.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\GameFont.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\GameHud.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\LoadingScreen.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\PauseMenu.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\SettingsMenu.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Game\UI\TitleMenu.h">
+      <Filter>Src\Game\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imconfig.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imgui.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imgui_impl_dx11.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imgui_impl_win32.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imgui_internal.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imstb_rectpack.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imstb_textedit.h">
+      <Filter>ThirdParty\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="ThirdParty\imgui\imstb_truetype.h">
+      <Filter>ThirdParty\imgui</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Src\Scene\GameScene.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Scene\SceneBase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Actor\Player.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Manager\SceneManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Application.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Manager\Camera.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Stage\StageBase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\AnimationController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Utility\MatrixUtility.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Utility\AsoUtility.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\Quaternion.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\Vector2.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Manager\InputManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\Fader.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\main.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Grid.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Scene\TitleScene.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Actor\ActorBase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Stage\Panel.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Manager\StageManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\FpsController.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\UI\HpManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Gimmick\GimmickBase.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Manager\GimmickManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\Timer.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Gimmick\GimmickLaser.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Manager\SoundManager.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Common\Collision.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Gimmick\GimmickFalling.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Gimmick\GimmickQuiz.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Scene\TutorialScene.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="Src\Object\Stage\Monitor.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
+    <FxCompile Include="Src\Engine\Shader\ErrorPS.hlsl">
+      <Filter>Src\Engine\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\MeshVS.hlsl">
+      <Filter>Src\Engine\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BlitPS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BloomBlurPS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BloomCompositePS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BloomPrefilterPS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\ChromaticAberrationPS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\ColorAdjustmentsPS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\PostEffectVS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\VignettePS.hlsl">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\SpritePS.hlsl">
+      <Filter>Src\Engine\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\StandardPS.hlsl">
+      <Filter>Src\Engine\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\ToonPS.hlsl">
+      <Filter>Src\Engine\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\UnlitPS.hlsl">
+      <Filter>Src\Engine\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\BlobShadowPS.hlsl">
+      <Filter>Src\Game\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\EnergyBeamPS.hlsl">
+      <Filter>Src\Game\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\LcdPanelPS.hlsl">
+      <Filter>Src\Game\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\LightWallPS.hlsl">
+      <Filter>Src\Game\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\PointLitPS.hlsl">
+      <Filter>Src\Game\Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\TvScreenPS.hlsl">
+      <Filter>Src\Game\Shader</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Data\Model\Gimmick\Laser.mv1" />
-    <None Include="Data\Model\Gimmick\FallingObject.mv1" />
-    <None Include="Data\Model\Gimmick\Ball.mv1" />
+    <None Include="Src\Engine\Shader\Common.hlsli">
+      <Filter>Src\Engine\Shader</Filter>
+    </None>
+    <None Include="Src\Engine\Shader\PostEffect\PostEffectCommon.hlsli">
+      <Filter>Src\Engine\Shader\PostEffect</Filter>
+    </None>
   </ItemGroup>
 </Project>

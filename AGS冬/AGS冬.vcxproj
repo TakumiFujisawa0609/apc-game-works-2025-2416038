@@ -1,14 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
-    <ProjectConfiguration Include="Debug|Win32">
-      <Configuration>Debug</Configuration>
-      <Platform>Win32</Platform>
-    </ProjectConfiguration>
-    <ProjectConfiguration Include="Release|Win32">
-      <Configuration>Release</Configuration>
-      <Platform>Win32</Platform>
-    </ProjectConfiguration>
     <ProjectConfiguration Include="Debug|x64">
       <Configuration>Debug</Configuration>
       <Platform>x64</Platform>
@@ -22,46 +14,27 @@
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
     <ProjectGuid>{d9041ef7-ba83-4c32-8377-8e74eba6b927}</ProjectGuid>
-    <RootNamespace>AGS冬</RootNamespace>
+    <RootNamespace>NineStep</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
-    <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
-    <CharacterSet>Unicode</CharacterSet>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
-    <ConfigurationType>Application</ConfigurationType>
-    <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
-    <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>Unicode</CharacterSet>
-  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
-    <CharacterSet>MultiByte</CharacterSet>
+    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <CharacterSet>MultiByte</CharacterSet>
+    <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
   </ImportGroup>
   <ImportGroup Label="Shared">
-  </ImportGroup>
-  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
-  </ImportGroup>
-  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
@@ -71,145 +44,456 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)Binaries\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Build\$(Platform)\$(Configuration)\</IntDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IntDir>$(Platform)\$(Configuration)\</IntDir>
+    <OutDir>$(SolutionDir)Binaries\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Build\$(Platform)\$(Configuration)\</IntDir>
   </PropertyGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-    </ClCompile>
-    <Link>
-      <SubSystem>Console</SubSystem>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
-    </Link>
-  </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <FunctionLevelLinking>true</FunctionLevelLinking>
-      <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-    </ClCompile>
-    <Link>
-      <SubSystem>Console</SubSystem>
-      <EnableCOMDATFolding>true</EnableCOMDATFolding>
-      <OptimizeReferences>true</OptimizeReferences>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
-    </Link>
-  </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(DXLIB_DIR)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src/;$(ProjectDir)ThirdParty/;$(ProjectDir)ThirdParty/DxLib/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <DisableSpecificWarnings>4828;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXLIB_DIR)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty/;$(ProjectDir)ThirdParty/DxLib/;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src/;$(ProjectDir)ThirdParty/;$(ProjectDir)ThirdParty/DxLib/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DisableSpecificWarnings>4828;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(DXLIB_DIR)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)ThirdParty/;$(ProjectDir)ThirdParty/DxLib/;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXLIB_DIR)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Src\Object\Stage\Monitor.h" />
-    <ClInclude Include="Src\Object\Gimmick\GimmickQuiz.h" />
-    <ClInclude Include="Src\Object\Gimmick\GimmickFalling.h" />
-    <ClInclude Include="Src\Common\Collision.h" />
-    <ClInclude Include="Src\Manager\SoundManager.h" />
-    <ClInclude Include="Src\Object\Gimmick\GimmickLaser.h" />
-    <ClInclude Include="Src\Manager\GimmickManager.h" />
-    <ClInclude Include="Src\Object\Gimmick\GimmickBase.h" />
-    <ClInclude Include="Src\UI\HpManager.h" />
-    <ClInclude Include="Src\Common\FpsController.h" />
-    <ClInclude Include="Src\Manager\StageManager.h" />
-    <ClInclude Include="Src\Object\Stage\Panel.h" />
-    <ClInclude Include="Src\Object\Actor\ActorBase.h" />
-    <ClInclude Include="Src\Object\Grid.h" />
-    <ClInclude Include="Src\main.h" />
-    <ClInclude Include="Src\Common\Fader.h" />
-    <ClInclude Include="Src\Manager\InputManager.h" />
-    <ClInclude Include="Src\Common\Quaternion.h" />
-    <ClInclude Include="Src\Utility\AsoUtility.h" />
-    <ClInclude Include="Src\Common\AnimationController.h" />
-    <ClInclude Include="Src\Utility\MatrixUtility.h" />
-    <ClInclude Include="Src\Manager\Camera.h" />
-    <ClInclude Include="Src\Application.h" />
-    <ClInclude Include="Src\Object\Actor\Player.h" />
-    <ClInclude Include="Src\Manager\SceneManager.h" />
-    <ClInclude Include="Src\Scene\SceneBase.h" />
-    <ClInclude Include="Src\Scene\GameScene.h" />
-    <ClInclude Include="Src\Object\Stage\StageBase.h" />
-    <ClInclude Include="Src\Common\Vector2.h" />
-    <ClInclude Include="Src\Scene\TitleScene.h" />
-    <ClInclude Include="Src\Common\Timer.h" />
-    <ClInclude Include="Src\Scene\TutorialScene.h" />
+    <ClCompile Include="Src\Engine\Animation\AnimationClip.cpp" />
+    <ClCompile Include="Src\Engine\Animation\Animator.cpp" />
+    <ClCompile Include="Src\Engine\Audio\AudioClip.cpp" />
+    <ClCompile Include="Src\Engine\Audio\AudioMixer.cpp" />
+    <ClCompile Include="Src\Engine\Audio\AudioSource.cpp" />
+    <ClCompile Include="Src\Engine\Core\Application.cpp" />
+    <ClCompile Include="Src\Engine\Core\Cursor.cpp" />
+    <ClCompile Include="Src\Engine\Core\Input.cpp" />
+    <ClCompile Include="Src\Engine\Core\Resources.cpp" />
+    <ClCompile Include="Src\Engine\Core\Screen.cpp" />
+    <ClCompile Include="Src\Engine\Core\TextEncoding.cpp" />
+    <ClCompile Include="Src\Engine\Core\Time.cpp" />
+    <ClCompile Include="Src\Engine\Debug\Debug.cpp" />
+    <ClCompile Include="Src\Engine\Debug\DebugManager.cpp" />
+    <ClCompile Include="Src\Engine\Debug\HierarchyWindow.cpp" />
+    <ClCompile Include="Src\Engine\Debug\ImGuiLayer.cpp" />
+    <ClCompile Include="Src\Engine\Debug\InspectorWindow.cpp" />
+    <ClCompile Include="Src\Engine\Debug\LogWindow.cpp" />
+    <ClCompile Include="Src\Engine\Debug\ShaderWindow.cpp" />
+    <ClCompile Include="Src\Engine\Input\InputActionMap.cpp" />
+    <ClCompile Include="Src\Engine\Input\InputBinding.cpp" />
+    <ClCompile Include="Src\Engine\Math\Bounds.cpp" />
+    <ClCompile Include="Src\Engine\Math\Color.cpp" />
+    <ClCompile Include="Src\Engine\Math\Frustum.cpp" />
+    <ClCompile Include="Src\Engine\Math\Mathf.cpp" />
+    <ClCompile Include="Src\Engine\Math\Plane.cpp" />
+    <ClCompile Include="Src\Engine\Math\Quaternion.cpp" />
+    <ClCompile Include="Src\Engine\Math\Vector2.cpp" />
+    <ClCompile Include="Src\Engine\Math\Vector3.cpp" />
+    <ClCompile Include="Src\Engine\Physics\BoxCollider.cpp" />
+    <ClCompile Include="Src\Engine\Physics\CapsuleCollider.cpp" />
+    <ClCompile Include="Src\Engine\Physics\CharacterController.cpp" />
+    <ClCompile Include="Src\Engine\Physics\Collider.cpp" />
+    <ClCompile Include="Src\Engine\Physics\CollisionLayer.cpp" />
+    <ClCompile Include="Src\Engine\Physics\Geometry.cpp" />
+    <ClCompile Include="Src\Engine\Physics\Narrowphase.cpp" />
+    <ClCompile Include="Src\Engine\Physics\Physics.cpp" />
+    <ClCompile Include="Src\Engine\Physics\PhysicsWorld.cpp" />
+    <ClCompile Include="Src\Engine\Physics\SphereCollider.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Bloom.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Camera.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\ColorAdjustments.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\ConstantBuffer.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Gizmos.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Graphics.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Light.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Material.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Mesh.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\MeshRenderer.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Model.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\PostEffect.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\PrimitiveMesh.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\PrimitiveRenderer.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Renderer.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\RenderPipeline.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\RenderQueue.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\RenderWorld.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Shader.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\ShaderPostEffect.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\ShaderReflection.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\SpriteRenderer.cpp" />
+    <ClCompile Include="Src\Engine\Rendering\Vignette.cpp" />
+    <ClCompile Include="Src\Engine\Scene\Component.cpp" />
+    <ClCompile Include="Src\Engine\Scene\GameObject.cpp" />
+    <ClCompile Include="Src\Engine\Scene\Scene.cpp" />
+    <ClCompile Include="Src\Engine\Scene\SceneManager.cpp" />
+    <ClCompile Include="Src\Engine\Scene\Transform.cpp" />
+    <ClCompile Include="Src\Engine\Spatial\DynamicAabbTree.cpp" />
+    <ClCompile Include="Src\Engine\UI\Image.cpp" />
+    <ClCompile Include="Src\Engine\UI\Text.cpp" />
+    <ClCompile Include="Src\Engine\UI\UIDraw.cpp" />
+    <ClCompile Include="Src\Engine\UI\UIElement.cpp" />
+    <ClCompile Include="Src\Engine\UI\UIMenu.cpp" />
+    <ClCompile Include="Src\Engine\UI\UINavigation.cpp" />
+    <ClCompile Include="Src\Game\Audio\GameAudio.cpp" />
+    <ClCompile Include="Src\Game\Camera\ArenaCamera.cpp" />
+    <ClCompile Include="Src\Game\Camera\CameraOrbit.cpp" />
+    <ClCompile Include="Src\Game\Common\BlobShadow.cpp" />
+    <ClCompile Include="Src\Game\Common\GameInput.cpp" />
+    <ClCompile Include="Src\Game\Common\GameLayer.cpp" />
+    <ClCompile Include="Src\Game\Director\GameDirector.cpp" />
+    <ClCompile Include="Src\Game\Director\TimelineEvent.cpp" />
+    <ClCompile Include="Src\Game\Effect\DamageEffect.cpp" />
+    <ClCompile Include="Src\Game\Flow\GameFlow.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\DischargePanel.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\FallingWeight.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\FruitQuiz.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\Gimmick.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\GimmickSpawner.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\LaserPillar.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\LightWall.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\RollingBall.cpp" />
+    <ClCompile Include="Src\Game\Gimmick\SweepLaser.cpp" />
+    <ClCompile Include="Src\Game\Player\PlayerAnimation.cpp" />
+    <ClCompile Include="Src\Game\Player\PlayerController.cpp" />
+    <ClCompile Include="Src\Game\Player\PlayerFigure.cpp" />
+    <ClCompile Include="Src\Game\Player\PlayerHealth.cpp" />
+    <ClCompile Include="Src\Game\Scene\GameScene.cpp" />
+    <ClCompile Include="Src\Game\Scene\TitleScene.cpp" />
+    <ClCompile Include="Src\Game\Settings\GameSettings.cpp" />
+    <ClCompile Include="Src\Game\Settings\SettingsManager.cpp" />
+    <ClCompile Include="Src\Game\Stage\Panel.cpp" />
+    <ClCompile Include="Src\Game\Stage\PanelGrid.cpp" />
+    <ClCompile Include="Src\Game\Stage\StudioLights.cpp" />
+    <ClCompile Include="Src\Game\Stage\TvScreen.cpp" />
+    <ClCompile Include="Src\Game\Title\WaypointPatrol.cpp" />
+    <ClCompile Include="Src\Game\UI\ControlsHint.cpp" />
+    <ClCompile Include="Src\Game\UI\GameFont.cpp" />
+    <ClCompile Include="Src\Game\UI\GameHud.cpp" />
+    <ClCompile Include="Src\Game\UI\LoadingScreen.cpp" />
+    <ClCompile Include="Src\Game\UI\PauseMenu.cpp" />
+    <ClCompile Include="Src\Game\UI\SettingsMenu.cpp" />
+    <ClCompile Include="Src\Game\UI\TitleMenu.cpp" />
+    <ClCompile Include="Src\Main.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_demo.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_draw.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_tables.cpp" />
+    <ClCompile Include="ThirdParty\imgui\imgui_widgets.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Src\Object\Stage\Monitor.cpp" />
-    <ClCompile Include="Src\Object\Gimmick\GimmickFalling.cpp" />
-    <ClCompile Include="Src\Common\Collision.cpp" />
-    <ClCompile Include="Src\Manager\SoundManager.cpp" />
-    <ClCompile Include="Src\Object\Gimmick\GimmickLaser.cpp" />
-    <ClCompile Include="Src\Manager\GimmickManager.cpp" />
-    <ClCompile Include="Src\Object\Gimmick\GimmickBase.cpp" />
-    <ClCompile Include="Src\Object\Gimmick\GimmickQuiz.cpp" />
-    <ClCompile Include="Src\UI\HpManager.cpp" />
-    <ClCompile Include="Src\Common\FpsController.cpp" />
-    <ClCompile Include="Src\Manager\StageManager.cpp" />
-    <ClCompile Include="Src\Object\Stage\Panel.cpp" />
-    <ClCompile Include="Src\Object\Actor\ActorBase.cpp" />
-    <ClCompile Include="Src\Object\Grid.cpp" />
-    <ClCompile Include="Src\main.cpp" />
-    <ClCompile Include="Src\Common\Fader.cpp" />
-    <ClCompile Include="Src\Manager\InputManager.cpp" />
-    <ClCompile Include="Src\Common\Quaternion.cpp" />
-    <ClCompile Include="Src\Utility\AsoUtility.cpp" />
-    <ClCompile Include="Src\Common\AnimationController.cpp" />
-    <ClCompile Include="Src\Utility\MatrixUtility.cpp" />
-    <ClCompile Include="Src\Manager\Camera.cpp" />
-    <ClCompile Include="Src\Application.cpp" />
-    <ClCompile Include="Src\Object\Actor\Player.cpp" />
-    <ClCompile Include="Src\Manager\SceneManager.cpp" />
-    <ClCompile Include="Src\Scene\SceneBase.cpp" />
-    <ClCompile Include="Src\Scene\GameScene.cpp" />
-    <ClCompile Include="Src\Object\Stage\StageBase.cpp" />
-    <ClCompile Include="Src\Common\Vector2.cpp" />
-    <ClCompile Include="Src\Scene\TitleScene.cpp" />
-    <ClCompile Include="Src\Common\Timer.cpp" />
-    <ClCompile Include="Src\Scene\TutorialScene.cpp" />
+    <ClInclude Include="Src\Engine\Animation\AnimationClip.h" />
+    <ClInclude Include="Src\Engine\Animation\Animator.h" />
+    <ClInclude Include="Src\Engine\Audio\AudioClip.h" />
+    <ClInclude Include="Src\Engine\Audio\AudioMixer.h" />
+    <ClInclude Include="Src\Engine\Audio\AudioSource.h" />
+    <ClInclude Include="Src\Engine\Core\Application.h" />
+    <ClInclude Include="Src\Engine\Core\Cursor.h" />
+    <ClInclude Include="Src\Engine\Core\EngineConfig.h" />
+    <ClInclude Include="Src\Engine\Core\Input.h" />
+    <ClInclude Include="Src\Engine\Core\Resources.h" />
+    <ClInclude Include="Src\Engine\Core\Screen.h" />
+    <ClInclude Include="Src\Engine\Core\TextEncoding.h" />
+    <ClInclude Include="Src\Engine\Core\Time.h" />
+    <ClInclude Include="Src\Engine\Debug\Debug.h" />
+    <ClInclude Include="Src\Engine\Debug\DebugManager.h" />
+    <ClInclude Include="Src\Engine\Debug\HierarchyWindow.h" />
+    <ClInclude Include="Src\Engine\Debug\ImGuiLayer.h" />
+    <ClInclude Include="Src\Engine\Debug\InspectorWindow.h" />
+    <ClInclude Include="Src\Engine\Debug\LogWindow.h" />
+    <ClInclude Include="Src\Engine\Debug\ShaderWindow.h" />
+    <ClInclude Include="Src\Engine\Input\InputActionMap.h" />
+    <ClInclude Include="Src\Engine\Input\InputBinding.h" />
+    <ClInclude Include="Src\Engine\Math\Bounds.h" />
+    <ClInclude Include="Src\Engine\Math\Color.h" />
+    <ClInclude Include="Src\Engine\Math\Frustum.h" />
+    <ClInclude Include="Src\Engine\Math\Mathf.h" />
+    <ClInclude Include="Src\Engine\Math\Plane.h" />
+    <ClInclude Include="Src\Engine\Math\Quaternion.h" />
+    <ClInclude Include="Src\Engine\Math\Vector2.h" />
+    <ClInclude Include="Src\Engine\Math\Vector3.h" />
+    <ClInclude Include="Src\Engine\Physics\BoxCollider.h" />
+    <ClInclude Include="Src\Engine\Physics\CapsuleCollider.h" />
+    <ClInclude Include="Src\Engine\Physics\CharacterController.h" />
+    <ClInclude Include="Src\Engine\Physics\Collider.h" />
+    <ClInclude Include="Src\Engine\Physics\CollisionFlags.h" />
+    <ClInclude Include="Src\Engine\Physics\CollisionLayer.h" />
+    <ClInclude Include="Src\Engine\Physics\CollisionShape.h" />
+    <ClInclude Include="Src\Engine\Physics\Geometry.h" />
+    <ClInclude Include="Src\Engine\Physics\Narrowphase.h" />
+    <ClInclude Include="Src\Engine\Physics\Physics.h" />
+    <ClInclude Include="Src\Engine\Physics\PhysicsWorld.h" />
+    <ClInclude Include="Src\Engine\Physics\RaycastHit.h" />
+    <ClInclude Include="Src\Engine\Physics\SphereCollider.h" />
+    <ClInclude Include="Src\Engine\Rendering\Bloom.h" />
+    <ClInclude Include="Src\Engine\Rendering\Camera.h" />
+    <ClInclude Include="Src\Engine\Rendering\ColorAdjustments.h" />
+    <ClInclude Include="Src\Engine\Rendering\ConstantBuffer.h" />
+    <ClInclude Include="Src\Engine\Rendering\DrawCommand.h" />
+    <ClInclude Include="Src\Engine\Rendering\Gizmos.h" />
+    <ClInclude Include="Src\Engine\Rendering\Graphics.h" />
+    <ClInclude Include="Src\Engine\Rendering\Light.h" />
+    <ClInclude Include="Src\Engine\Rendering\Material.h" />
+    <ClInclude Include="Src\Engine\Rendering\Mesh.h" />
+    <ClInclude Include="Src\Engine\Rendering\MeshRenderer.h" />
+    <ClInclude Include="Src\Engine\Rendering\MeshVertex.h" />
+    <ClInclude Include="Src\Engine\Rendering\Model.h" />
+    <ClInclude Include="Src\Engine\Rendering\PostEffect.h" />
+    <ClInclude Include="Src\Engine\Rendering\PrimitiveMesh.h" />
+    <ClInclude Include="Src\Engine\Rendering\PrimitiveRenderer.h" />
+    <ClInclude Include="Src\Engine\Rendering\Renderer.h" />
+    <ClInclude Include="Src\Engine\Rendering\RenderPipeline.h" />
+    <ClInclude Include="Src\Engine\Rendering\RenderQueue.h" />
+    <ClInclude Include="Src\Engine\Rendering\RenderState.h" />
+    <ClInclude Include="Src\Engine\Rendering\RenderView.h" />
+    <ClInclude Include="Src\Engine\Rendering\RenderWorld.h" />
+    <ClInclude Include="Src\Engine\Rendering\Shader.h" />
+    <ClInclude Include="Src\Engine\Rendering\ShaderPostEffect.h" />
+    <ClInclude Include="Src\Engine\Rendering\ShaderProperty.h" />
+    <ClInclude Include="Src\Engine\Rendering\ShaderReflection.h" />
+    <ClInclude Include="Src\Engine\Rendering\ShaderTextureSlot.h" />
+    <ClInclude Include="Src\Engine\Rendering\SpriteRenderer.h" />
+    <ClInclude Include="Src\Engine\Rendering\Vignette.h" />
+    <ClInclude Include="Src\Engine\Scene\Component.h" />
+    <ClInclude Include="Src\Engine\Scene\GameObject.h" />
+    <ClInclude Include="Src\Engine\Scene\Scene.h" />
+    <ClInclude Include="Src\Engine\Scene\SceneManager.h" />
+    <ClInclude Include="Src\Engine\Scene\Transform.h" />
+    <ClInclude Include="Src\Engine\Spatial\DynamicAabbTree.h" />
+    <ClInclude Include="Src\Engine\UI\Image.h" />
+    <ClInclude Include="Src\Engine\UI\Text.h" />
+    <ClInclude Include="Src\Engine\UI\UIDraw.h" />
+    <ClInclude Include="Src\Engine\UI\UIElement.h" />
+    <ClInclude Include="Src\Engine\UI\UIMenu.h" />
+    <ClInclude Include="Src\Engine\UI\UINavigation.h" />
+    <ClInclude Include="Src\Game\Audio\GameAudio.h" />
+    <ClInclude Include="Src\Game\Camera\ArenaCamera.h" />
+    <ClInclude Include="Src\Game\Camera\CameraOrbit.h" />
+    <ClInclude Include="Src\Game\Common\BlobShadow.h" />
+    <ClInclude Include="Src\Game\Common\GameInput.h" />
+    <ClInclude Include="Src\Game\Common\GameLayer.h" />
+    <ClInclude Include="Src\Game\Director\GameDirector.h" />
+    <ClInclude Include="Src\Game\Director\TimelineEvent.h" />
+    <ClInclude Include="Src\Game\Effect\DamageEffect.h" />
+    <ClInclude Include="Src\Game\Flow\GameFlow.h" />
+    <ClInclude Include="Src\Game\Gimmick\DischargePanel.h" />
+    <ClInclude Include="Src\Game\Gimmick\FallingWeight.h" />
+    <ClInclude Include="Src\Game\Gimmick\FruitQuiz.h" />
+    <ClInclude Include="Src\Game\Gimmick\Gimmick.h" />
+    <ClInclude Include="Src\Game\Gimmick\GimmickSpawner.h" />
+    <ClInclude Include="Src\Game\Gimmick\LaserPillar.h" />
+    <ClInclude Include="Src\Game\Gimmick\LightWall.h" />
+    <ClInclude Include="Src\Game\Gimmick\RollingBall.h" />
+    <ClInclude Include="Src\Game\Gimmick\SweepLaser.h" />
+    <ClInclude Include="Src\Game\Player\PlayerAnimation.h" />
+    <ClInclude Include="Src\Game\Player\PlayerController.h" />
+    <ClInclude Include="Src\Game\Player\PlayerFigure.h" />
+    <ClInclude Include="Src\Game\Player\PlayerHealth.h" />
+    <ClInclude Include="Src\Game\Scene\GameScene.h" />
+    <ClInclude Include="Src\Game\Scene\TitleScene.h" />
+    <ClInclude Include="Src\Game\Settings\GameSettings.h" />
+    <ClInclude Include="Src\Game\Settings\SettingsManager.h" />
+    <ClInclude Include="Src\Game\Stage\Panel.h" />
+    <ClInclude Include="Src\Game\Stage\PanelGrid.h" />
+    <ClInclude Include="Src\Game\Stage\StudioLights.h" />
+    <ClInclude Include="Src\Game\Stage\TvScreen.h" />
+    <ClInclude Include="Src\Game\Title\WaypointPatrol.h" />
+    <ClInclude Include="Src\Game\UI\ControlsHint.h" />
+    <ClInclude Include="Src\Game\UI\GameFont.h" />
+    <ClInclude Include="Src\Game\UI\GameHud.h" />
+    <ClInclude Include="Src\Game\UI\LoadingScreen.h" />
+    <ClInclude Include="Src\Game\UI\PauseMenu.h" />
+    <ClInclude Include="Src\Game\UI\SettingsMenu.h" />
+    <ClInclude Include="Src\Game\UI\TitleMenu.h" />
+    <ClInclude Include="ThirdParty\imgui\imconfig.h" />
+    <ClInclude Include="ThirdParty\imgui\imgui.h" />
+    <ClInclude Include="ThirdParty\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="ThirdParty\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="ThirdParty\imgui\imgui_internal.h" />
+    <ClInclude Include="ThirdParty\imgui\imstb_rectpack.h" />
+    <ClInclude Include="ThirdParty\imgui\imstb_textedit.h" />
+    <ClInclude Include="ThirdParty\imgui\imstb_truetype.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Data\Model\Gimmick\Ball.mv1" />
-    <None Include="Data\Model\Gimmick\FallingObject.mv1" />
-    <None Include="Data\Model\Gimmick\Laser.mv1" />
+    <FxCompile Include="Src\Engine\Shader\ErrorPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\MeshVS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).vso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BlitPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BloomBlurPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BloomCompositePS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\BloomPrefilterPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\ChromaticAberrationPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\ColorAdjustmentsPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\PostEffectVS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).vso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\PostEffect\VignettePS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\PostEffect\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\SpritePS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\StandardPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\ToonPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Engine\Shader\UnlitPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\BlobShadowPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\EnergyBeamPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\LcdPanelPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\LightWallPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\PointLitPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+    <FxCompile Include="Src\Game\Shader\TvScreenPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+      <ShaderModel>4.0</ShaderModel>
+      <EntryPointName>main</EntryPointName>
+      <AdditionalIncludeDirectories>$(ProjectDir)Src\Engine\Shader;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ObjectFileOutput>$(ProjectDir)Resource\Shader\%(Filename).pso</ObjectFileOutput>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Src\Engine\Shader\Common.hlsli" />
+    <None Include="Src\Engine\Shader\PostEffect\PostEffectCommon.hlsli" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

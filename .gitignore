@@ -44,3 +44,21 @@ Project/kadai3/x64/
 Project/kadai3/Log.txt
 AGS冬/.vs/
 AGS冬/x64/
+
+# ---- 9STEP（Engine/Game 構成） ----
+# ビルドの出力（中間ファイル・exe・pdb）
+Binaries/
+Build/
+x64/
+.vs/
+
+# シェーダーのビルド結果（.vso / .pso はビルドのたびに作り直される）
+AGS冬/Resource/Shader/
+
+# 実行するとできるファイル
+Log.txt
+imgui.ini
+Saved/
+
+# 外部ライブラリは .lib も含めてリポジトリに入れる（上の *.lib などの除外を打ち消す）
+!AGS冬/ThirdParty/**
