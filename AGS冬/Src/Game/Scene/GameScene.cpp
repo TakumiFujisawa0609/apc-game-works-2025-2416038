@@ -18,7 +18,7 @@
 #include "Engine/UI/UIMenu.h"
 #include "Engine/Core/Resources.h"
 #include "Game/Audio/GameAudio.h"
-#include "Game/Camera/ArenaCamera.h"
+#include "Game/Camera/ThirdPersonCamera.h"
 #include "Game/Common/BlobShadow.h"
 #include "Game/Common/GameLayer.h"
 #include "Game/Effect/DamageEffect.h"
@@ -35,6 +35,7 @@
 #include "Game/Stage/TvScreen.h"
 #include "Game/UI/ControlsHint.h"
 #include "Game/UI/GameHud.h"
+#include "Game/UI/TvIndicator.h"
 #include "Game/UI/PauseMenu.h"
 
 namespace
@@ -69,6 +70,7 @@ void GameScene::OnPreload()
 	Resources::PreloadModel(TvScreen::MODEL_PATH);
 	Resources::PreloadModel(RollingBall::MODEL_PATH);
 	GameDirector::Preload();
+	TvIndicator::Preload();
 	for (int i = 0; i < static_cast<int>(FRUIT::COUNT); ++i)
 	{
 		Resources::PreloadTexture(FruitQuiz::GetTexturePath(static_cast<FRUIT>(i)));
@@ -94,18 +96,18 @@ void GameScene::OnLoad()
 	// ---- プレイヤー ----
 	GameObject* player = CreatePlayer(grid);
 
-	// ---- カメラ（床全体を見せる。ポストエフェクト付き） ----
+	// ---- カメラ（プレイヤーの後ろ上から追う 3 人称。ポストエフェクト付き） ----
 	GameObject* cameraObject = CreateGameObject("Main Camera");
 	Camera* camera = cameraObject->AddComponent<Camera>();
 	camera->SetBackgroundColor(Color(STUDIO_COLOR_RED, STUDIO_COLOR_GREEN, STUDIO_COLOR_BLUE));
-	ArenaCamera* arenaCamera = cameraObject->AddComponent<ArenaCamera>(player->GetTransform(), Vector3::ZERO);
+	ThirdPersonCamera* followCamera = cameraObject->AddComponent<ThirdPersonCamera>(player->GetTransform());
 	// 付けた順にかかる（色を整える → 明るいところを光らせる → 色収差 → 四隅を暗く）
 	cameraObject->AddComponent<ColorAdjustments>();
 	cameraObject->AddComponent<Bloom>();
 	ShaderPostEffect* chromaticAberration = cameraObject->AddComponent<ShaderPostEffect>(CHROMATIC_ABERRATION_SHADER_NAME);
 	chromaticAberration->SetEnabled(false);
 	Vignette* vignette = cameraObject->AddComponent<Vignette>();
-	DamageEffect* damageEffect = cameraObject->AddComponent<DamageEffect>(arenaCamera, chromaticAberration, vignette);
+	DamageEffect* damageEffect = cameraObject->AddComponent<DamageEffect>(followCamera, chromaticAberration, vignette);
 
 	// ---- HUD・操作説明・ポーズ・結果のメニュー ----
 	PlayerHealth* health = player->GetComponent<PlayerHealth>();
@@ -121,6 +123,9 @@ void GameScene::OnLoad()
 	controlsText->SetColor(Color::WHITE.WithAlpha(0.7f));
 	hud->GetGameObject()->AddComponent<ControlsHint>(controlsText);
 
+	// テレビが画面の外にあるとき、新しいお題が出たら矢印で知らせる（3 人称なので後ろのテレビは見えない）
+	TvIndicator::Create(*this, hudRoot, tv, camera);
+
 	PauseMenu* pauseMenu = PauseMenu::Create(*this, hudRoot);
 	UIMenu* resultMenu = CreateResultMenu(hudRoot);
 	GameAudio::CreateBgm(*this, GameAudio::GAME_BGM_PATH);
@@ -131,7 +136,7 @@ void GameScene::OnLoad()
 	gimmickContext.player = player->GetTransform();
 	gimmickContext.playerBody = player->GetComponent<CharacterController>();
 	gimmickContext.health = health;
-	gimmickContext.camera = arenaCamera;
+	gimmickContext.camera = followCamera;
 	gimmickContext.tv = tv;
 	gimmickContext.hud = hud;
 	GimmickSpawner* gimmicks = GimmickSpawner::Create(*this, gimmickContext);

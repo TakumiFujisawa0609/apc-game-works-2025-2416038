@@ -60,7 +60,9 @@ TvScreen* TvScreen::Create(Scene& scene, int layer, const Vector3& screenBottom,
 	{
 		screen->SetShader(Shader::Find(SHADER_NAME));
 	}
-	return tv->AddComponent<TvScreen>(screen, idleTexture);
+	TvScreen* tvScreen = tv->AddComponent<TvScreen>(screen, idleTexture);
+	tvScreen->screenCenter_ = screenBottom + rotation * (Vector3::UP * SCREEN_CENTER_HEIGHT);
+	return tvScreen;
 }
 
 TvScreen::TvScreen(Material* screen, int idleTexture)
@@ -127,6 +129,20 @@ void TvScreen::ShowImage(int textureHandle)
 	}
 	pendingTexture_ = textureHandle;
 	switchTimer_ = SWITCH_TIME;
+	if (textureHandle != idleTexture_)
+	{
+		++contentVersion_;
+	}
+}
+
+int TvScreen::GetContentVersion() const
+{
+	return contentVersion_;
+}
+
+Vector3 TvScreen::GetScreenCenter() const
+{
+	return screenCenter_;
 }
 
 void TvScreen::ShowIdle()

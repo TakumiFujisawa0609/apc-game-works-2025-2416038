@@ -169,8 +169,8 @@
     <ClCompile Include="Src\Engine\UI\UIMenu.cpp" />
     <ClCompile Include="Src\Engine\UI\UINavigation.cpp" />
     <ClCompile Include="Src\Game\Audio\GameAudio.cpp" />
-    <ClCompile Include="Src\Game\Camera\ArenaCamera.cpp" />
     <ClCompile Include="Src\Game\Camera\CameraOrbit.cpp" />
+    <ClCompile Include="Src\Game\Camera\ThirdPersonCamera.cpp" />
     <ClCompile Include="Src\Game\Common\BlobShadow.cpp" />
     <ClCompile Include="Src\Game\Common\GameInput.cpp" />
     <ClCompile Include="Src\Game\Common\GameLayer.cpp" />
@@ -207,6 +207,7 @@
     <ClCompile Include="Src\Game\UI\PauseMenu.cpp" />
     <ClCompile Include="Src\Game\UI\SettingsMenu.cpp" />
     <ClCompile Include="Src\Game\UI\TitleMenu.cpp" />
+    <ClCompile Include="Src\Game\UI\TvIndicator.cpp" />
     <ClCompile Include="Src\Main.cpp" />
     <ClCompile Include="ThirdParty\imgui\imgui.cpp" />
     <ClCompile Include="ThirdParty\imgui\imgui_demo.cpp" />
@@ -302,8 +303,8 @@
     <ClInclude Include="Src\Engine\UI\UIMenu.h" />
     <ClInclude Include="Src\Engine\UI\UINavigation.h" />
     <ClInclude Include="Src\Game\Audio\GameAudio.h" />
-    <ClInclude Include="Src\Game\Camera\ArenaCamera.h" />
     <ClInclude Include="Src\Game\Camera\CameraOrbit.h" />
+    <ClInclude Include="Src\Game\Camera\ThirdPersonCamera.h" />
     <ClInclude Include="Src\Game\Common\BlobShadow.h" />
     <ClInclude Include="Src\Game\Common\GameInput.h" />
     <ClInclude Include="Src\Game\Common\GameLayer.h" />
@@ -340,6 +341,7 @@
     <ClInclude Include="Src\Game\UI\PauseMenu.h" />
     <ClInclude Include="Src\Game\UI\SettingsMenu.h" />
     <ClInclude Include="Src\Game\UI\TitleMenu.h" />
+    <ClInclude Include="Src\Game\UI\TvIndicator.h" />
     <ClInclude Include="ThirdParty\imgui\imconfig.h" />
     <ClInclude Include="ThirdParty\imgui\imgui.h" />
     <ClInclude Include="ThirdParty\imgui\imgui_impl_dx11.h" />

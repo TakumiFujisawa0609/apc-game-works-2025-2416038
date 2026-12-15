@@ -45,7 +45,24 @@ void Image::RenderUI()
 			static_cast<int>(Mathf::Clamp01(color_.r) * 255.0f),
 			static_cast<int>(Mathf::Clamp01(color_.g) * 255.0f),
 			static_cast<int>(Mathf::Clamp01(color_.b) * 255.0f));
-		DrawExtendGraphF(left, top, left + width, top + height, textureHandle_, TRUE);
+		if (rotation_ == 0.0f)
+		{
+			DrawExtendGraphF(left, top, left + width, top + height, textureHandle_, TRUE);
+		}
+		else
+		{
+			// 四角の中心を軸に回す（DxLib は画面の下が +Y なので、時計回りが +。向きを反対にして渡す）
+			int textureWidth = 0;
+			int textureHeight = 0;
+			GetGraphSize(textureHandle_, &textureWidth, &textureHeight);
+			if (textureWidth > 0 && textureHeight > 0)
+			{
+				DrawRotaGraph3F(left + width * 0.5f, top + height * 0.5f,
+					textureWidth * 0.5f, textureHeight * 0.5f,
+					width / textureWidth, height / textureHeight,
+					-rotation_ * Mathf::DEG2RAD, textureHandle_, TRUE);
+			}
+		}
 		SetDrawBright(255, 255, 255);
 		SetDrawMode(DX_DRAWMODE_NEAREST);
 	}
@@ -71,6 +88,7 @@ void Image::OnInspectorGUI()
 		SetNativeSize();
 	}
 	ImGui::ColorEdit4("色", &color_.r);
+	ImGui::SliderFloat("回転(度)", &rotation_, -180.0f, 180.0f);
 #endif
 }
 
@@ -101,4 +119,14 @@ void Image::SetColor(const Color& color)
 Color Image::GetColor() const
 {
 	return color_;
+}
+
+void Image::SetRotation(float degrees)
+{
+	rotation_ = degrees;
+}
+
+float Image::GetRotation() const
+{
+	return rotation_;
 }

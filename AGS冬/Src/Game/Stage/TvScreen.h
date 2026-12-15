@@ -82,12 +82,27 @@ public:
 	/// <param name="scale">倍率（1 でふつう）</param>
 	void SetBrightnessScale(float scale);
 
+	/// <summary>
+	/// 新しい画像を映した回数（ロゴに戻すのは数えない。TvIndicator が「新しいお題が出た」ことに気づくために使う）
+	/// </summary>
+	/// <returns>回数</returns>
+	int GetContentVersion() const;
+
+	/// <summary>
+	/// 画面の中心のおおよその位置（ワールド座標）
+	/// </summary>
+	/// <returns>位置</returns>
+	Vector3 GetScreenCenter() const;
+
 private:
 	// 切り替えの砂嵐の長さ（秒）。半分のところで画像が替わる
 	static constexpr float SWITCH_TIME = 0.4f;
 
 	// 電源の入り切りにかける時間（秒）
 	static constexpr float POWER_TIME = 0.35f;
+
+	// 画面の下のふちから中心までの高さ（m。拡大率 0.009 のときの目安。矢印で指す位置に使うだけなので大まかでよい）
+	static constexpr float SCREEN_CENTER_HEIGHT = 2.0f;
 
 	// マテリアルの値の名前
 	static constexpr const char* STATIC = "_Static";
@@ -112,6 +127,8 @@ private:
 	float powerTarget_ = 1.0f;
 	float timer_ = -1.0f;
 	float brightnessScale_ = 1.0f;
+	int contentVersion_ = 0;
+	Vector3 screenCenter_;
 
 	// 調整用パラメータ
 	float brightness_ = 1.25f;

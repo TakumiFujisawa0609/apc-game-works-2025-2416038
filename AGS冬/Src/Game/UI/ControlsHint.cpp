@@ -45,6 +45,6 @@ void ControlsHint::Rebuild()
 	}
 	const std::string move = GetKeyName(GameInput::ACTION_MOVE_FORWARD) + GetKeyName(GameInput::ACTION_MOVE_LEFT)
 		+ GetKeyName(GameInput::ACTION_MOVE_BACK) + GetKeyName(GameInput::ACTION_MOVE_RIGHT);
-	text_->SetText(move + ": 移動　"
+	text_->SetText(move + ": 移動　マウス: カメラ　"
 		+ GetKeyName(GameInput::ACTION_JUMP) + ": ジャンプ　Esc: ポーズ　F3: デバッグ");
 }

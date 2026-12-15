@@ -3,7 +3,7 @@
 #include "Engine/Math/Vector3.h"
 #include "Engine/Scene/Component.h"
 
-class ArenaCamera;
+class ThirdPersonCamera;
 class GameObject;
 class MeshRenderer;
 class AudioSource;
@@ -21,7 +21,7 @@ struct GimmickContext
 	Transform* player = nullptr;				// プレイヤーの位置（足もと）
 	CharacterController* playerBody = nullptr;	// プレイヤーの体の大きさ（半径・高さ）
 	PlayerHealth* health = nullptr;				// ダメージを与える先
-	ArenaCamera* camera = nullptr;				// 画面を揺らす
+	ThirdPersonCamera* camera = nullptr;				// 画面を揺らす
 	AudioSource* sound = nullptr;				// 効果音を鳴らす
 	TvScreen* tv = nullptr;						// お題などを映すテレビ
 	GameHud* hud = nullptr;						// 画面の真ん中に出す文字

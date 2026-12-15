@@ -7,7 +7,7 @@
 #include "Engine/Math/Mathf.h"
 #include "Engine/Rendering/ShaderPostEffect.h"
 #include "Engine/Rendering/Vignette.h"
-#include "Game/Camera/ArenaCamera.h"
+#include "Game/Camera/ThirdPersonCamera.h"
 
 #ifdef USE_DEBUG_TOOLS
 #include <imgui/imgui.h>
@@ -19,7 +19,7 @@ namespace
 	const Color DAMAGE_VIGNETTE_COLOR = Color(0.75f, 0.0f, 0.05f);
 }
 
-DamageEffect::DamageEffect(ArenaCamera* camera, ShaderPostEffect* chromaticAberration, Vignette* vignette)
+DamageEffect::DamageEffect(ThirdPersonCamera* camera, ShaderPostEffect* chromaticAberration, Vignette* vignette)
 	: camera_(camera)
 	, chromaticAberration_(chromaticAberration)
 	, vignette_(vignette)

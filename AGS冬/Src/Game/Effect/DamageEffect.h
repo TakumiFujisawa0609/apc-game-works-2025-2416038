@@ -2,7 +2,7 @@
 
 #include "Engine/Scene/Component.h"
 
-class ArenaCamera;
+class ThirdPersonCamera;
 class ShaderPostEffect;
 class Vignette;
 
@@ -18,7 +18,7 @@ public:
 	/// <param name="camera">揺らすカメラ</param>
 	/// <param name="chromaticAberration">色収差（ShaderPostEffect "ChromaticAberration"）</param>
 	/// <param name="vignette">画面のふちを暗くする効果</param>
-	DamageEffect(ArenaCamera* camera, ShaderPostEffect* chromaticAberration, Vignette* vignette);
+	DamageEffect(ThirdPersonCamera* camera, ShaderPostEffect* chromaticAberration, Vignette* vignette);
 
 	const char* GetTypeName() const override;
 	void Awake() override;
@@ -42,7 +42,7 @@ private:
 	// ヒットストップ中の時間の速さ
 	static constexpr float HIT_STOP_TIME_SCALE = 0.02f;
 
-	ArenaCamera* camera_ = nullptr;
+	ThirdPersonCamera* camera_ = nullptr;
 	ShaderPostEffect* chromaticAberration_ = nullptr;
 	Vignette* vignette_ = nullptr;
 

@@ -10,7 +10,7 @@
 #include "Engine/Scene/GameObject.h"
 #include "Engine/Scene/Scene.h"
 #include "Engine/Scene/Transform.h"
-#include "Game/Camera/ArenaCamera.h"
+#include "Game/Camera/ThirdPersonCamera.h"
 #include "Game/Player/PlayerHealth.h"
 
 namespace
