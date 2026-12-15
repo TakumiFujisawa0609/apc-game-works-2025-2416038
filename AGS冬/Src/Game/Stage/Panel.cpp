@@ -58,6 +58,12 @@ const char* Panel::GetTypeName() const
 	return "Panel";
 }
 
+void Panel::Start()
+{
+	// シーンを組み立てた後に、保存した Transform で動かされているかもしれないので覚え直す
+	homePosition_ = GetTransform()->GetPosition();
+}
+
 void Panel::Awake()
 {
 	renderer_ = GetComponent<PrimitiveRenderer>();

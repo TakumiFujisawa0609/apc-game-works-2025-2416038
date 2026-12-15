@@ -2,100 +2,100 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="Src">
-      <UniqueIdentifier>{c8a68341-f96a-4e55-8baf-9f4cb15c4651}</UniqueIdentifier>
+      <UniqueIdentifier>{40a229d9-3eca-4519-bc38-5f484776e8f4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine">
-      <UniqueIdentifier>{a766de93-c0eb-43ab-99ee-506f62ee6a3d}</UniqueIdentifier>
+      <UniqueIdentifier>{a4e23dc1-895c-4f4e-a270-6c6b1878e4fa}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Animation">
-      <UniqueIdentifier>{baabc858-b0c4-47af-b515-222a51fa9ddb}</UniqueIdentifier>
+      <UniqueIdentifier>{f0da3534-9c58-470f-8ca3-b532c985cfd3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Audio">
-      <UniqueIdentifier>{1031a1ca-4a82-402f-bbd0-f670c7cd0abc}</UniqueIdentifier>
+      <UniqueIdentifier>{be22449d-ce0c-4523-a8e0-9f2e85e3e64e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Core">
-      <UniqueIdentifier>{31961ab0-136e-4232-83b2-c3ee804232bb}</UniqueIdentifier>
+      <UniqueIdentifier>{8e99f8c4-2034-422e-9b81-d97981b744e6}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Debug">
-      <UniqueIdentifier>{962956ce-b542-4b19-90aa-a97c40b56b33}</UniqueIdentifier>
+      <UniqueIdentifier>{671e8b86-ed0e-4501-828d-0bf2878a4303}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Input">
-      <UniqueIdentifier>{6e156c65-a236-42f8-927a-6a10c7541211}</UniqueIdentifier>
+      <UniqueIdentifier>{8d43bc62-f221-4ed9-8050-dde3ed8a7940}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Math">
-      <UniqueIdentifier>{46a8fd0b-7cd7-4238-950d-cd160527787a}</UniqueIdentifier>
+      <UniqueIdentifier>{2040d2f3-70f9-4ee0-a09b-5a1c4737a87b}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Physics">
-      <UniqueIdentifier>{fa00207b-050e-4cd2-881c-cc7dbb268b5b}</UniqueIdentifier>
+      <UniqueIdentifier>{2d74cf61-5caa-4a18-ae16-f28cabd1cf36}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Rendering">
-      <UniqueIdentifier>{91ac8c4d-1d01-4682-999b-cb76f6b8d64e}</UniqueIdentifier>
+      <UniqueIdentifier>{6419962a-799b-45c5-afef-bb8e4f7be5fb}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Scene">
-      <UniqueIdentifier>{cc557a86-f3e3-4c81-b1df-611fc616b400}</UniqueIdentifier>
+      <UniqueIdentifier>{b67990b5-da9f-4382-af6c-8515a62083f9}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Shader">
-      <UniqueIdentifier>{52b2476e-8e2f-401f-8e27-2ce513bb6c6e}</UniqueIdentifier>
+      <UniqueIdentifier>{81580e7d-de39-48e9-b98d-be7364f9149e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Shader\PostEffect">
-      <UniqueIdentifier>{254f41e2-4c63-44d1-8664-6caa90af52ed}</UniqueIdentifier>
+      <UniqueIdentifier>{7fce3b42-9577-4dea-b815-13b59f2b6036}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\Spatial">
-      <UniqueIdentifier>{4ce77807-7b46-41ec-9d42-74e5ae4f59ea}</UniqueIdentifier>
+      <UniqueIdentifier>{74fef27c-3f18-410b-a2e4-c32a4b2e1b8d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Engine\UI">
-      <UniqueIdentifier>{270a05f1-b4bd-40ae-acf9-55e53614d16c}</UniqueIdentifier>
+      <UniqueIdentifier>{dccc42c6-34e2-434c-9d47-f412c189e46a}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game">
-      <UniqueIdentifier>{8a4c8c6d-2c88-47b7-b390-7b944e85b793}</UniqueIdentifier>
+      <UniqueIdentifier>{dcd0ed41-7231-4b9b-98b0-d0593cd24bdb}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Audio">
-      <UniqueIdentifier>{e4da317a-03ac-4dff-af2c-c0a83eb9a323}</UniqueIdentifier>
+      <UniqueIdentifier>{c5eb6a3f-8a3b-4287-a89c-5080a43e3a83}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Camera">
-      <UniqueIdentifier>{ad57aeb4-265f-44c8-b090-a66ab194ae80}</UniqueIdentifier>
+      <UniqueIdentifier>{07cf3c9b-7a6a-4859-9573-d87925e1d54f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Common">
-      <UniqueIdentifier>{62652ebc-bf07-442a-8ce9-acb541196bab}</UniqueIdentifier>
+      <UniqueIdentifier>{cc9f9b75-b92f-475c-89dd-556cd1d18808}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Director">
-      <UniqueIdentifier>{60094013-8e43-4aad-ba99-7da484df8af9}</UniqueIdentifier>
+      <UniqueIdentifier>{e1691842-4e97-460d-9c43-201f9f7a87e7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Effect">
-      <UniqueIdentifier>{70c8f0d1-460b-467f-bead-27c9a56a6c10}</UniqueIdentifier>
+      <UniqueIdentifier>{ee7e63a0-f952-4886-9bce-d3bbb3523abd}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Flow">
-      <UniqueIdentifier>{b3edfba4-eeb7-48b3-a34f-f64a741e6cee}</UniqueIdentifier>
+      <UniqueIdentifier>{fd2a4401-24e6-406c-94b8-1014aed015b0}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Gimmick">
-      <UniqueIdentifier>{ee426240-6052-4b0e-a512-e886b213afcd}</UniqueIdentifier>
+      <UniqueIdentifier>{9159b9ab-861c-4ec4-a404-8bcb73cf10c8}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Player">
-      <UniqueIdentifier>{c7596a4d-77e6-4045-81b7-8f1adc84a745}</UniqueIdentifier>
+      <UniqueIdentifier>{b6a3711f-65dd-41d1-9004-fc961d70d4e4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Scene">
-      <UniqueIdentifier>{f8889727-79a3-4491-be02-bff24ca5c5e9}</UniqueIdentifier>
+      <UniqueIdentifier>{571b732a-14d3-43ca-9d27-9b8febf2403e}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Settings">
-      <UniqueIdentifier>{922f60e9-0e71-465d-964b-46259bfe58a0}</UniqueIdentifier>
+      <UniqueIdentifier>{ee31a8e8-6843-4707-a518-20ac5292fd76}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Shader">
-      <UniqueIdentifier>{beb0a929-77ec-48f7-bf46-dc61a9c64a2d}</UniqueIdentifier>
+      <UniqueIdentifier>{bdd442ea-0c7b-4e98-be14-fffb2436aa2c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Stage">
-      <UniqueIdentifier>{e9ff64a9-a9ed-491a-84be-60f6086f76ce}</UniqueIdentifier>
+      <UniqueIdentifier>{4bfa8a22-5dba-4f3b-aedf-951a93ed5940}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\Title">
-      <UniqueIdentifier>{f9158e11-1221-4a9d-86a1-d09456ae5d22}</UniqueIdentifier>
+      <UniqueIdentifier>{a50bd644-6ae7-4b30-a203-f85d88cd5adc}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Game\UI">
-      <UniqueIdentifier>{5a31637f-253a-4ceb-aeda-d3322a932e66}</UniqueIdentifier>
+      <UniqueIdentifier>{eb88d34a-ada0-4d03-a3c3-46eb40a33d0b}</UniqueIdentifier>
     </Filter>
     <Filter Include="ThirdParty">
-      <UniqueIdentifier>{db2b36b6-e3ad-43cb-bf83-37dcd7237dbc}</UniqueIdentifier>
+      <UniqueIdentifier>{98486e0d-5112-4af1-8925-dcf5cc72a3af}</UniqueIdentifier>
     </Filter>
     <Filter Include="ThirdParty\imgui">
-      <UniqueIdentifier>{38f38a5e-06de-468d-b153-74fa38d81fbb}</UniqueIdentifier>
+      <UniqueIdentifier>{59dd58a6-a40e-4a12-a0f1-63c38d138916}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -289,6 +289,9 @@
       <Filter>Src\Engine\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Src\Engine\Scene\GameObject.cpp">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Engine\Scene\SavedTransforms.cpp">
       <Filter>Src\Engine\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Src\Engine\Scene\Scene.cpp">
@@ -687,6 +690,9 @@
       <Filter>Src\Engine\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Src\Engine\Scene\GameObject.h">
+      <Filter>Src\Engine\Scene</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Engine\Scene\SavedTransforms.h">
       <Filter>Src\Engine\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Src\Engine\Scene\Scene.h">

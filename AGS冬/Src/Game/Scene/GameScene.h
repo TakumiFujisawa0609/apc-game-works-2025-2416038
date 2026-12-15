@@ -36,6 +36,7 @@ private:
 	static constexpr float STUDIO_COLOR_BLUE = 0.05f;
 
 	// 番組のテレビ（床の奥の上の方に置き、画面を少し下へ向ける。3 人称のカメラから見上げる形になるので）
+	// インスペクタで Transform を保存したときは、そちらが優先される（Resource/Data/Transforms/<シーン名>.json）
 	static constexpr float TV_SCREEN_BOTTOM_Y = -1.2f;	// 画面の下のふちの高さ（m。床の面が 0）
 	static constexpr float TV_SCREEN_BOTTOM_Z = 16.5f;	// 画面の下のふちの奥行き（m）
 	static constexpr float TV_SCALE = 0.009f;			// テレビの大きさ（モデルは cm）

@@ -128,7 +128,7 @@ private:
 	float timer_ = -1.0f;
 	float brightnessScale_ = 1.0f;
 	int contentVersion_ = 0;
-	Vector3 screenCenter_;
+	Vector3 screenCenterLocal_;	// 画面の中心のおおよその位置（テレビのローカル座標）
 
 	// 調整用パラメータ
 	float brightness_ = 1.25f;

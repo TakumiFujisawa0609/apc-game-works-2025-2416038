@@ -158,6 +158,7 @@
     <ClCompile Include="Src\Engine\Rendering\Vignette.cpp" />
     <ClCompile Include="Src\Engine\Scene\Component.cpp" />
     <ClCompile Include="Src\Engine\Scene\GameObject.cpp" />
+    <ClCompile Include="Src\Engine\Scene\SavedTransforms.cpp" />
     <ClCompile Include="Src\Engine\Scene\Scene.cpp" />
     <ClCompile Include="Src\Engine\Scene\SceneManager.cpp" />
     <ClCompile Include="Src\Engine\Scene\Transform.cpp" />
@@ -292,6 +293,7 @@
     <ClInclude Include="Src\Engine\Rendering\Vignette.h" />
     <ClInclude Include="Src\Engine\Scene\Component.h" />
     <ClInclude Include="Src\Engine\Scene\GameObject.h" />
+    <ClInclude Include="Src\Engine\Scene\SavedTransforms.h" />
     <ClInclude Include="Src\Engine\Scene\Scene.h" />
     <ClInclude Include="Src\Engine\Scene\SceneManager.h" />
     <ClInclude Include="Src\Engine\Scene\Transform.h" />

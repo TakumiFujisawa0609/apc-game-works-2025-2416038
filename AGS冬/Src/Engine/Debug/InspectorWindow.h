@@ -23,6 +23,12 @@ private:
 	/// </summary>
 	/// <param name="gameObject">表示する GameObject</param>
 	static void DrawHeader(GameObject* gameObject);
+
+	/// <summary>
+	/// Transform の保存のボタン（保存・保存し直す・保存を消す）を描く
+	/// </summary>
+	/// <param name="gameObject">表示する GameObject</param>
+	static void DrawTransformSaveButtons(GameObject* gameObject);
 };
 
 #endif

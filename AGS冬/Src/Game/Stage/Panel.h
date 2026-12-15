@@ -39,6 +39,7 @@ public:
 
 	const char* GetTypeName() const override;
 	void Awake() override;
+	void Start() override;
 	void Update() override;
 	void OnInspectorGUI() override;
 

@@ -61,7 +61,8 @@ TvScreen* TvScreen::Create(Scene& scene, int layer, const Vector3& screenBottom,
 		screen->SetShader(Shader::Find(SHADER_NAME));
 	}
 	TvScreen* tvScreen = tv->AddComponent<TvScreen>(screen, idleTexture);
-	tvScreen->screenCenter_ = screenBottom + rotation * (Vector3::UP * SCREEN_CENTER_HEIGHT);
+	// ローカル座標で覚える（あとで Transform が動いても、画面の中心が付いてくるように）
+	tvScreen->screenCenterLocal_ = transform->InverseTransformPoint(screenBottom + rotation * (Vector3::UP * SCREEN_CENTER_HEIGHT));
 	return tvScreen;
 }
 
@@ -142,7 +143,7 @@ int TvScreen::GetContentVersion() const
 
 Vector3 TvScreen::GetScreenCenter() const
 {
-	return screenCenter_;
+	return GetTransform()->TransformPoint(screenCenterLocal_);
 }
 
 void TvScreen::ShowIdle()

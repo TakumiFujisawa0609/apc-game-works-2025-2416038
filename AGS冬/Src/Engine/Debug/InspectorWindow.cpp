@@ -8,6 +8,7 @@
 #include "Engine/Physics/CollisionLayer.h"
 #include "Engine/Scene/Component.h"
 #include "Engine/Scene/GameObject.h"
+#include "Engine/Scene/SavedTransforms.h"
 #include "Engine/Scene/Scene.h"
 #include "Engine/Scene/Transform.h"
 
@@ -72,6 +73,12 @@ void InspectorWindow::Draw(GameObject* selected, bool* isOpen)
 				}
 			}
 
+			// Transform は、実行中に動かした値をシーンごとに保存できる
+			if (!canDisable)
+			{
+				DrawTransformSaveButtons(selected);
+			}
+
 			ImGui::Indent(4.0f);
 			component->OnInspectorGUI();
 			ImGui::Unindent(4.0f);
@@ -88,6 +95,33 @@ void InspectorWindow::Draw(GameObject* selected, bool* isOpen)
 	}
 
 	ImGui::End();
+}
+
+void InspectorWindow::DrawTransformSaveButtons(GameObject* gameObject)
+{
+	const bool isSaved = SavedTransforms::IsSaved(*gameObject);
+	if (ImGui::SmallButton(isSaved ? "保存し直す" : "保存"))
+	{
+		SavedTransforms::Save(*gameObject);
+	}
+	if (ImGui::IsItemHovered())
+	{
+		ImGui::SetTooltip("今の位置・回転・スケールを保存し、次にシーンを読み込んだときも使う\n%s", SavedTransforms::GetFilePath(*gameObject->GetScene()).c_str());
+	}
+	if (isSaved)
+	{
+		ImGui::SameLine();
+		if (ImGui::SmallButton("保存を消す"))
+		{
+			SavedTransforms::Remove(*gameObject);
+		}
+		if (ImGui::IsItemHovered())
+		{
+			ImGui::SetTooltip("次にシーンを読み込んだときから、コードで決めた値に戻る");
+		}
+		ImGui::SameLine();
+		ImGui::TextDisabled("保存済み");
+	}
 }
 
 void InspectorWindow::DrawHeader(GameObject* gameObject)

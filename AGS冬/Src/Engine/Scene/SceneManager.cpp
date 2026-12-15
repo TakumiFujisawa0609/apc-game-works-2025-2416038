@@ -4,6 +4,7 @@
 #include "Engine/Core/Resources.h"
 #include "Engine/Debug/Debug.h"
 #include "Engine/Math/Mathf.h"
+#include "Engine/Scene/SavedTransforms.h"
 #include "Engine/Scene/Scene.h"
 
 std::map<std::string, SceneManager::SceneFactory> SceneManager::factories_;
@@ -205,6 +206,8 @@ void SceneManager::ActivateLoadedScene()
 	isReadyToActivate_ = false;
 	activeScene_ = std::move(loadingScene_);
 	activeScene_->OnLoad();
+	// インスペクタで保存した Transform があれば、コードで組み立てた値を上書きする（Start より前）
+	SavedTransforms::Apply(*activeScene_);
 	Debug::Log("シーンを読み込みました: " + activeScene_->GetName() + "（" + std::to_string(loadingTime_) + " 秒）");
 
 	if (fadeDuration_ > 0.0f)
