@@ -1,6 +1,6 @@
 ﻿#include "Game/Gimmick/LaserPillar.h"
 
-#include <cmath>
+#include <algorithm>
 #include <vector>
 #include "Engine/Audio/AudioSource.h"
 #include "Engine/Core/Resources.h"
@@ -29,35 +29,19 @@ namespace
 	// 床の中心から端までの長さ（m。パネル 3 枚の半分）
 	constexpr float FLOOR_HALF_WIDTH = PanelGrid::SPACING * 1.5f;
 
-	// 1 往復の間に進む距離の下限（m。0 で割らないように）
-	constexpr float MIN_SWAY_LENGTH = 1.0f;
-
-	// 1 往復分の角度（ラジアン）
-	constexpr float FULL_CIRCLE = 6.2831853f;
-
 	// マテリアルの値の名前
 	constexpr const char* CHARGE = "_Charge";
 	constexpr const char* INTENSITY = "_Intensity";
 	constexpr const char* SEED = "_Seed";
 }
 
-LaserPillar::LaserPillar(const GimmickContext& context, const PillarSettings& settings, SWEEP_DIRECTION direction, float startSide, float endSide)
+LaserPillar::LaserPillar(const GimmickContext& context, const PillarSettings& settings, SWEEP_DIRECTION direction, PILLAR_SIDE enterSide)
 	: Gimmick(context)
 	, settings_(settings)
 	, direction_(direction)
 {
 	SetTimes(settings_.warningTime, FADE_TIME);
-	const Vector3 forward = ToVector(direction_);
-	const Vector3 side = ToSideVector(direction_);
-	// 往復しても床からはみ出さないように、往復の中心を内側へ寄せる
-	const float centerLimit = Mathf::Max(FLOOR_HALF_WIDTH - settings_.swayWidth - settings_.radius, 0.0f);
-	const float startCenter = Mathf::Clamp(startSide, -centerLimit, centerLimit);
-	const float endCenter = Mathf::Clamp(endSide, -centerLimit, centerLimit);
-	start_ = forward * -GetSpawnDistance() + side * startCenter;
-	end_ = forward * GetSpawnDistance() + side * endCenter;
-	// 最初は床の内側へ動く（左右の列から 2 本同時に出すと、左右対称に動く）
-	swaySign_ = startCenter > 0.0f ? -1.0f : 1.0f;
-	pathLength_ = Mathf::Max((end_ - start_).Magnitude(), 0.01f);
+	BuildPath(enterSide);
 }
 
 const char* LaserPillar::GetTypeName() const
@@ -68,7 +52,7 @@ const char* LaserPillar::GetTypeName() const
 void LaserPillar::Start()
 {
 	GameObject* owner = GetGameObject();
-	GetTransform()->SetPosition(start_);
+	GetTransform()->SetPosition(position_);
 
 	// 柱：カプセル（高さ 2・直径 1）を細長く伸ばす。底が床に少し埋まるように下げる
 	GameObject* pillar = owner->GetScene()->CreateGameObject("Pillar");
@@ -83,27 +67,15 @@ void LaserPillar::Start()
 	material_->SetBlendMode(BLEND_MODE::ADDITIVE);
 	material_->SetZWrite(false);
 	material_->SetColor(Material::BASE_COLOR, PILLAR_COLOR);
-	material_->SetFloat(SEED, start_.x * 0.37f + start_.z * 0.91f);
+	material_->SetFloat(SEED, position_.x * 0.37f + position_.z * 0.91f);
 	ApplyCharge(0.0f, 1.0f);
 
 	loopSound_ = owner->AddComponent<AudioSource>(Resources::LoadAudioClip(GameAudio::LASER_SE_PATH), AUDIO_GROUP::SE);
 	loopSound_->SetLoop(true);
 	loopSound_->SetPlayOnStart(false);
 
-	// 通り道にあるパネルを点滅させる（同じパネルを何度も点滅させないよう、1 回ずつ）
-	if (context_.grid != nullptr)
-	{
-		std::vector<bool> isWarned(PanelGrid::PANEL_COUNT, false);
-		for (int i = 0; i <= PATH_SAMPLES; ++i)
-		{
-			const int index = context_.grid->FindPanelIndex(GetPathPoint(static_cast<float>(i) / static_cast<float>(PATH_SAMPLES)));
-			if (index >= 0 && !isWarned[index])
-			{
-				isWarned[index] = true;
-				context_.grid->GetPanel(index)->ShowWarning(PILLAR_COLOR, settings_.warningTime);
-			}
-		}
-	}
+	// 最初に横切る列だけを点滅させる（全部のパネルを一度に点滅させると、どこから来るか分からない）
+	ShowSweepWarning(0, settings_.warningTime, true);
 }
 
 void LaserPillar::OnDestroy()
@@ -127,30 +99,30 @@ void LaserPillar::OnActivate()
 	{
 		loopSound_->Play();
 	}
+	WarnNextSweep();
 }
 
 void LaserPillar::UpdateActive(float time, float deltaTime)
 {
 	(void)time;
-	distance_ += settings_.speed * deltaTime;
-	const Vector3 position = GetPathPoint(distance_ / pathLength_);
-	GetTransform()->SetPosition(position);
+	MoveAlongPath(settings_.speed * deltaTime);
+	GetTransform()->SetPosition(position_);
 
 	// 当たり判定：上から見て柱と体が重なっていたら当たり（柱は高いので、跳んでもかわせない）
 	const Vector3 foot = GetPlayerFoot();
-	Vector3 offset(foot.x - position.x, 0.0f, foot.z - position.z);
+	Vector3 offset(foot.x - position_.x, 0.0f, foot.z - position_.z);
 	const float hitDistance = settings_.radius + GetPlayerRadius();
 	if (offset.SqrMagnitude() < hitDistance * hitDistance && foot.y < settings_.height)
 	{
-		// 柱から離れる向きへ押し出す（真上にいたら、進む向きの横へ）
+		// 柱から離れる向きへ押し出す（真上にいたら、柱が通り終わった手前の列へ）
 		if (offset.SqrMagnitude() < 0.0001f)
 		{
-			offset = ToSideVector(direction_);
+			offset = ToVector(direction_) * -1.0f;
 		}
 		DamagePlayer(offset.Normalized() * settings_.knockback + Vector3::UP * KNOCKBACK_UP);
 	}
 
-	if (distance_ >= pathLength_)
+	if (IsPathFinished())
 	{
 		if (loopSound_ != nullptr)
 		{
@@ -166,12 +138,93 @@ void LaserPillar::UpdateFinish(float progress, float deltaTime)
 	ApplyCharge(1.0f, 1.0f - progress);
 }
 
-Vector3 LaserPillar::GetPathPoint(float t) const
+void LaserPillar::BuildPath(PILLAR_SIDE enterSide)
 {
-	const float rate = Mathf::Clamp01(t);
-	const float phase = rate * pathLength_ / Mathf::Max(settings_.swayLength, MIN_SWAY_LENGTH) * FULL_CIRCLE;
-	const float sway = std::sin(phase) * settings_.swayWidth * swaySign_;
-	return Vector3::Lerp(start_, end_, rate) + ToSideVector(direction_) * sway;
+	const Vector3 forward = ToVector(direction_);
+	const Vector3 side = ToSideVector(direction_);
+	const int sweepCount = std::max(settings_.sweepCount, 1);
+	const float sweepSpacing = FLOOR_HALF_WIDTH * 2.0f / static_cast<float>(sweepCount);
+	float sideSign = enterSide == PILLAR_SIDE::LEFT ? -1.0f : 1.0f;
+
+	path_.clear();
+	for (int i = 0; i < sweepCount; ++i)
+	{
+		// 曲がるのは床の端。最初に入る所と最後に抜ける所だけ、床の外まで伸ばす
+		const Vector3 rowCenter = forward * (-FLOOR_HALF_WIDTH + sweepSpacing * (static_cast<float>(i) + 0.5f));
+		const float startDistance = i == 0 ? GetSpawnDistance() : FLOOR_HALF_WIDTH;
+		const float endDistance = i == sweepCount - 1 ? GetSpawnDistance() : FLOOR_HALF_WIDTH;
+		path_.push_back(rowCenter + side * (startDistance * sideSign));
+		path_.push_back(rowCenter - side * (endDistance * sideSign));
+		sideSign = -sideSign;
+	}
+	segmentIndex_ = 0;
+	position_ = path_.front();
+}
+
+void LaserPillar::MoveAlongPath(float distance)
+{
+	// 1 フレームの間に曲がり角を越えたら、余った分を次の線で進む
+	while (distance > 0.0f && !IsPathFinished())
+	{
+		const Vector3 target = path_[segmentIndex_ + 1];
+		const Vector3 toTarget = target - position_;
+		const float remaining = toTarget.Magnitude();
+		if (distance < remaining)
+		{
+			position_ += toTarget * (distance / remaining);
+			return;
+		}
+		distance -= remaining;
+		position_ = target;
+		++segmentIndex_;
+		// 次の列を横切り始めたら、その次の列を予告する
+		if (!IsPathFinished() && segmentIndex_ % 2 == 0)
+		{
+			WarnNextSweep();
+		}
+	}
+}
+
+bool LaserPillar::IsPathFinished() const
+{
+	return segmentIndex_ + 1 >= static_cast<int>(path_.size());
+}
+
+void LaserPillar::WarnNextSweep()
+{
+	if (segmentIndex_ + 2 >= static_cast<int>(path_.size()))
+	{
+		return;
+	}
+	// 今の列を横切って、前へ進み終わるまで（＝次の列に着くまで）点滅させる
+	const float distance = (path_[segmentIndex_ + 1] - path_[segmentIndex_]).Magnitude() + (path_[segmentIndex_ + 2] - path_[segmentIndex_ + 1]).Magnitude();
+	ShowSweepWarning(segmentIndex_ / 2 + 1, distance / Mathf::Max(settings_.speed, 0.01f), false);
+}
+
+void LaserPillar::ShowSweepWarning(int sweepIndex, float duration, bool isOverwriting)
+{
+	const int startIndex = sweepIndex * 2;
+	if (context_.grid == nullptr || startIndex + 1 >= static_cast<int>(path_.size()))
+	{
+		return;
+	}
+	// 同じパネルを何度も点滅させないよう、1 回ずつ
+	std::vector<bool> isWarned(PanelGrid::PANEL_COUNT, false);
+	for (int i = 0; i <= SWEEP_SAMPLES; ++i)
+	{
+		const float rate = static_cast<float>(i) / static_cast<float>(SWEEP_SAMPLES);
+		const int index = context_.grid->FindPanelIndex(Vector3::Lerp(path_[startIndex], path_[startIndex + 1], rate));
+		if (index < 0 || isWarned[index])
+		{
+			continue;
+		}
+		isWarned[index] = true;
+		Panel* panel = context_.grid->GetPanel(index);
+		if (isOverwriting || !panel->IsWarning())
+		{
+			panel->ShowWarning(PILLAR_COLOR, duration);
+		}
+	}
 }
 
 void LaserPillar::ApplyCharge(float charge, float intensityScale)

@@ -38,7 +38,7 @@ struct TimelineEvent
 	int direction = -1;				// 向き（SWEEP_DIRECTION の番号。-1 でばらばら）
 	int height = -1;				// 高さ（0：低い / 下、1：高い / 上。-1 でばらばら）
 	int lane = -1;					// 列（0〜2。-1 でばらばら）
-	int endLane = -1;				// 縦レーザーが抜ける列（0〜2。-1 でばらばら）
+	int side = -1;					// 縦レーザーが入ってくる側（PILLAR_SIDE の番号。-1 でばらばら）
 	int pattern = 0;				// 放電の並べ方（DISCHARGE_PATTERN の番号）
 	int answerCount = 2;			// クイズの正解のパネルの数
 	bool isShuffle = false;			// クイズの途中で果物を入れ替えるか

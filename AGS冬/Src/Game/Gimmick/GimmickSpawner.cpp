@@ -27,6 +27,9 @@ namespace
 	// 重りを同時に落とせる最大の数（全部のパネルに落とすと逃げ場がなくなるので、1 枚は残す）
 	constexpr int MAX_WEIGHT_COUNT = PanelGrid::PANEL_COUNT - 1;
 
+	// 縦レーザーが床を横切る回数の上限
+	constexpr int MAX_PILLAR_SWEEP_COUNT = 6;
+
 	// 放電の並べ方の表示名（DISCHARGE_PATTERN の順）
 	const char* const PATTERN_NAMES[] = { "ばらばら", "横 1 列", "縦 1 列", "十字", "市松", "外周" };
 
@@ -121,7 +124,8 @@ void GimmickSpawner::OnInspectorGUI()
 		const char* laneNames[] = { "左の列", "真ん中の列", "右の列" };
 		ImGui::Combo("向き", &debugDirection_, directionNames, static_cast<int>(SWEEP_DIRECTION::COUNT));
 		ImGui::Combo("列", &debugLane_, laneNames, LANE_COUNT);
-		ImGui::Combo("抜ける列（縦レーザー）", &debugEndLane_, laneNames, LANE_COUNT);
+		const char* pillarSideNames[] = { "左から", "右から" };
+		ImGui::Combo("入る側（縦レーザー）", &debugPillarSide_, pillarSideNames, static_cast<int>(PILLAR_SIDE::COUNT));
 		const SWEEP_DIRECTION direction = static_cast<SWEEP_DIRECTION>(debugDirection_);
 		if (ImGui::Button("重り"))
 		{
@@ -139,7 +143,7 @@ void GimmickSpawner::OnInspectorGUI()
 		}
 		if (ImGui::Button("縦レーザー"))
 		{
-			SpawnPillar(direction, LANES[debugLane_], LANES[debugEndLane_]);
+			SpawnPillar(direction, static_cast<PILLAR_SIDE>(debugPillarSide_));
 		}
 		ImGui::SameLine();
 		if (ImGui::Button("壁（下の穴）"))
@@ -200,9 +204,8 @@ void GimmickSpawner::OnInspectorGUI()
 	{
 		ImGui::PushID("Pillar");
 		ImGui::SliderFloat("予告(秒)", &pillarSettings_.warningTime, 0.3f, 4.0f);
-		ImGui::SliderFloat("迫る速さ(m/秒)", &pillarSettings_.speed, 1.0f, 15.0f);
-		ImGui::SliderFloat("往復の幅(片側 m)", &pillarSettings_.swayWidth, 0.0f, 8.0f);
-		ImGui::SliderFloat("1 往復で進む距離(m)", &pillarSettings_.swayLength, 3.0f, 30.0f);
+		ImGui::SliderFloat("動く速さ(m/秒)", &pillarSettings_.speed, 1.0f, 30.0f);
+		ImGui::SliderInt("横切る回数", &pillarSettings_.sweepCount, 1, MAX_PILLAR_SWEEP_COUNT);
 		ImGui::SliderFloat("半径(m)", &pillarSettings_.radius, 0.1f, 1.5f);
 		ImGui::SliderFloat("高さ(m)", &pillarSettings_.height, 3.0f, 15.0f);
 		ImGui::SliderFloat("吹き飛ばし", &pillarSettings_.knockback, 0.0f, 20.0f);
@@ -285,8 +288,7 @@ void GimmickSpawner::ToJson(nlohmann::json& json) const
 	json["pillar"] = {
 		{ "warningTime", pillarSettings_.warningTime },
 		{ "speed", pillarSettings_.speed },
-		{ "swayWidth", pillarSettings_.swayWidth },
-		{ "swayLength", pillarSettings_.swayLength },
+		{ "sweepCount", pillarSettings_.sweepCount },
 		{ "radius", pillarSettings_.radius },
 		{ "height", pillarSettings_.height },
 		{ "knockback", pillarSettings_.knockback },
@@ -356,8 +358,7 @@ void GimmickSpawner::FromJson(const nlohmann::json& json)
 		const nlohmann::json& pillar = json["pillar"];
 		ReadFloat(pillar, "warningTime", pillarSettings_.warningTime);
 		ReadFloat(pillar, "speed", pillarSettings_.speed);
-		ReadFloat(pillar, "swayWidth", pillarSettings_.swayWidth);
-		ReadFloat(pillar, "swayLength", pillarSettings_.swayLength);
+		pillarSettings_.sweepCount = std::clamp(pillar.value("sweepCount", pillarSettings_.sweepCount), 1, MAX_PILLAR_SWEEP_COUNT);
 		ReadFloat(pillar, "radius", pillarSettings_.radius);
 		ReadFloat(pillar, "height", pillarSettings_.height);
 		ReadFloat(pillar, "knockback", pillarSettings_.knockback);
@@ -428,12 +429,12 @@ void GimmickSpawner::SpawnLaser(SWEEP_DIRECTION direction, LASER_HEIGHT height, 
 	CreateGimmickObject("Laser")->AddComponent<SweepLaser>(context_, settings, direction, height);
 }
 
-void GimmickSpawner::SpawnPillar(SWEEP_DIRECTION direction, float startSide, float endSide, const SpawnOptions& options)
+void GimmickSpawner::SpawnPillar(SWEEP_DIRECTION direction, PILLAR_SIDE enterSide, const SpawnOptions& options)
 {
 	PillarSettings settings = pillarSettings_;
 	settings.warningTime *= SafeScale(options.warningScale);
 	settings.speed *= SafeScale(options.speedScale);
-	CreateGimmickObject("Laser Pillar")->AddComponent<LaserPillar>(context_, settings, direction, startSide, endSide);
+	CreateGimmickObject("Laser Pillar")->AddComponent<LaserPillar>(context_, settings, direction, enterSide);
 }
 
 void GimmickSpawner::SpawnLightWall(SWEEP_DIRECTION direction, float holeSide, HOLE_HEIGHT holeHeight, const SpawnOptions& options)
@@ -541,7 +542,7 @@ void GimmickSpawner::SpawnDemoStep()
 		SpawnLaser(PickDirection(), LASER_HEIGHT::HIGH);
 		break;
 	case DEMO_STEP::PILLAR:
-		SpawnPillar(PickDirection(), PickLane(), PickLane());
+		SpawnPillar(PickDirection(), PickPillarSide());
 		break;
 	case DEMO_STEP::LOW_HOLE_WALL:
 		SpawnLightWall(PickDirection(), PickLane(), HOLE_HEIGHT::LOW);
@@ -555,10 +556,10 @@ void GimmickSpawner::SpawnDemoStep()
 		break;
 	case DEMO_STEP::TWO_PILLARS:
 	{
-		// 2 本の柱は同じ向きから、左右の列で対称に往復させる（真ん中をすり抜けられるように）
+		// 2 本の柱は同じ列を、左右から対称に横切らせる（どの瞬間も、危ないのは 1 列だけにする）
 		const SWEEP_DIRECTION direction = PickDirection();
-		SpawnPillar(direction, LANES[0], LANES[0]);
-		SpawnPillar(direction, LANES[2], LANES[2]);
+		SpawnPillar(direction, PILLAR_SIDE::LEFT);
+		SpawnPillar(direction, PILLAR_SIDE::RIGHT);
 		break;
 	}
 	case DEMO_STEP::QUIZ:
@@ -649,6 +650,12 @@ float GimmickSpawner::PickLane()
 {
 	std::uniform_int_distribution<int> distribution(0, LANE_COUNT - 1);
 	return LANES[distribution(random_)];
+}
+
+PILLAR_SIDE GimmickSpawner::PickPillarSide()
+{
+	std::uniform_int_distribution<int> distribution(0, static_cast<int>(PILLAR_SIDE::COUNT) - 1);
+	return static_cast<PILLAR_SIDE>(distribution(random_));
 }
 
 void GimmickSpawner::RemoveFinished()

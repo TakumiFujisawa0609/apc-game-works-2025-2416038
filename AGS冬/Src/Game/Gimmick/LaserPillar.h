@@ -1,26 +1,34 @@
 ﻿#pragma once
 
+#include <vector>
 #include "Game/Gimmick/Gimmick.h"
 
 class AudioSource;
 class Material;
 
+// 縦レーザーが入ってくる側（進む向きに対して）
+enum class PILLAR_SIDE
+{
+	LEFT,
+	RIGHT,
+	COUNT,
+};
+
 // 縦レーザーの設定（GimmickSpawner が JSON に保存し、ImGui で調整する）
 struct PillarSettings
 {
 	float warningTime = 1.2f;	// 予告の時間（秒）
-	float speed = 5.0f;			// 迫ってくる速さ（m/秒。往復の中心の線に沿った速さで、横の動きは含まない）
-	float swayWidth = 3.5f;		// 横の往復の幅（m。中心の線から片側へ動く距離。0 なら一直線）
-	float swayLength = 11.0f;	// 1 往復する間に前へ進む距離（m。短いほど細かく速く往復する）
+	float speed = 12.0f;		// 動く速さ（m/秒。プレイヤーの走る速さは 6）
+	int sweepCount = 3;			// 床を横切る回数（3 ならパネルの列ごとに 1 回ずつ）
 	float radius = 0.45f;		// 柱の半径（m）
 	float height = 7.0f;		// 柱の高さ（m。跳んでもかわせない高さ）
 	float knockback = 7.0f;		// 当たったときに横へ押し出す速さ（m/秒）
 };
 
-// 縦レーザー（光の柱）：床から立つ細い光の柱が、左右に往復しながら床の端から端へ迫ってくる
-// 往復は時間ではなく進んだ距離で決める（速さを変えても通り道の形が変わらず、予告のパネルとずれない）。
-// 跳んではかわせないので、横へ動いてかわす。横レーザーと重ねると「跳ぶ」と「動く」を同時に求められる。
-// 予告：通り道のパネルが橙に点滅し、出てくる位置に暗い柱が現れる → 進む → 反対側へ抜けて消える
+// 縦レーザー（光の柱）：床から立つ細い光の柱が、床の端から端まで真横に往復しながら、1 列ずつ迫ってくる
+// 通り道は直角に曲がる折れ線：横切る → 床の端で前へ進む → 逆向きに横切る → …（斜めには動かない）
+// 跳んではかわせないので、柱が通り過ぎた後の列へ移ってかわす。横レーザーと重ねると「跳ぶ」と「動く」を同時に求められる。
+// 予告：1 列目のパネルが橙に点滅し、出てくる位置に暗い柱が現れる。2 列目からは、1 つ前の列を横切っている間に点滅する
 class LaserPillar : public Gimmick
 {
 public:
@@ -29,10 +37,9 @@ public:
 	/// </summary>
 	/// <param name="context">ゲームの中の物</param>
 	/// <param name="settings">設定</param>
-	/// <param name="direction">進む向き</param>
-	/// <param name="startSide">出てくるときの、往復の中心の横の位置（m。床の中心から、進む向きの右手側へ。床からはみ出すなら内側へ寄せる）</param>
-	/// <param name="endSide">抜けるときの、往復の中心の横の位置（m）</param>
-	LaserPillar(const GimmickContext& context, const PillarSettings& settings, SWEEP_DIRECTION direction, float startSide, float endSide);
+	/// <param name="direction">迫ってくる向き（横切る向きは、これと直角になる）</param>
+	/// <param name="enterSide">最初に入ってくる側</param>
+	LaserPillar(const GimmickContext& context, const PillarSettings& settings, SWEEP_DIRECTION direction, PILLAR_SIDE enterSide);
 
 	const char* GetTypeName() const override;
 	void Start() override;
@@ -48,18 +55,42 @@ private:
 	// 消えるのにかける時間（秒）
 	static constexpr float FADE_TIME = 0.3f;
 
-	// 通り道のパネルを探すときに調べる点の数
-	static constexpr int PATH_SAMPLES = 96;
+	// 1 回横切る間に、下のパネルを探すために調べる点の数
+	static constexpr int SWEEP_SAMPLES = 12;
 
 	// 当たったときに上へ跳ねる速さ（m/秒）
 	static constexpr float KNOCKBACK_UP = 3.0f;
 
 	/// <summary>
-	/// 道のりの割合から、床の上の位置を求める（中心の線の上の位置に、横の往復を足す）
+	/// 通り道の曲がり角を並べる（偶数番の線が「横切る」、奇数番の線が「前へ進む」になる）
 	/// </summary>
-	/// <param name="t">割合（0: 出てくる位置 〜 1: 抜ける位置）</param>
-	/// <returns>位置（y は 0）</returns>
-	Vector3 GetPathPoint(float t) const;
+	/// <param name="enterSide">最初に入ってくる側</param>
+	void BuildPath(PILLAR_SIDE enterSide);
+
+	/// <summary>
+	/// 通り道に沿って進める
+	/// </summary>
+	/// <param name="distance">進む距離（m）</param>
+	void MoveAlongPath(float distance);
+
+	/// <summary>
+	/// 通り道の終わりまで来たか
+	/// </summary>
+	/// <returns>来ていれば true</returns>
+	bool IsPathFinished() const;
+
+	/// <summary>
+	/// 今横切っている列の、次の列を予告する（最後の列なら何もしない）
+	/// </summary>
+	void WarnNextSweep();
+
+	/// <summary>
+	/// 横切る列のパネルを点滅させる
+	/// </summary>
+	/// <param name="sweepIndex">何回目の横切りか（0 から。回数を超えていたら何もしない）</param>
+	/// <param name="duration">点滅の時間（秒）</param>
+	/// <param name="isOverwriting">すでに警告が出ているパネルにも上書きするか（途中で重りなどの警告を消さないよう、2 列目からは false）</param>
+	void ShowSweepWarning(int sweepIndex, float duration, bool isOverwriting);
 
 	/// <summary>
 	/// 柱の明るさの段階を入れる
@@ -70,11 +101,9 @@ private:
 
 	PillarSettings settings_;
 	SWEEP_DIRECTION direction_ = SWEEP_DIRECTION::POSITIVE_X;
-	Vector3 start_;				// 往復の中心の線の始め
-	Vector3 end_;				// 往復の中心の線の終わり
-	float pathLength_ = 1.0f;	// 往復の中心の線の長さ（m）
-	float distance_ = 0.0f;		// 中心の線に沿って進んだ距離（m）
-	float swaySign_ = 1.0f;		// 最初に動く向き（+1: 進む向きの右手側、-1: 左手側）
+	std::vector<Vector3> path_;	// 通り道の曲がり角（y は 0）
+	int segmentIndex_ = 0;		// 今いる線の番号（path_ の何番から次へ向かっているか）
+	Vector3 position_;			// 柱の位置（y は 0）
 	Material* material_ = nullptr;
 	AudioSource* loopSound_ = nullptr;
 };

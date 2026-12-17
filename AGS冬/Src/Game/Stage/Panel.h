@@ -75,6 +75,12 @@ public:
 	void ShowWarning(const Color& color, float duration);
 
 	/// <summary>
+	/// 警告が出ているか
+	/// </summary>
+	/// <returns>出ていれば true</returns>
+	bool IsWarning() const;
+
+	/// <summary>
 	/// 警告を消す
 	/// </summary>
 	void ClearWarning();

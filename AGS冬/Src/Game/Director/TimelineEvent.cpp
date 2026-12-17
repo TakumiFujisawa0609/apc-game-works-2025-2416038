@@ -10,9 +10,10 @@ namespace
 	const char* const TYPE_NAMES[] = { "重り", "横レーザー", "縦レーザー", "光の壁", "クイズ", "放電パネル", "鉄球", "停電", "CM", "テレビのカード" };
 	const char* const TYPE_KEYS[] = { "weights", "laser", "pillar", "lightWall", "quiz", "discharge", "ball", "blackout", "commercial", "tvCard" };
 
-	// 向き・高さ・放電の並べ方・カードの JSON での名前
+	// 向き・高さ・入ってくる側・放電の並べ方・カードの JSON での名前
 	const char* const DIRECTION_KEYS[] = { "+x", "-x", "+z", "-z" };
 	const char* const HEIGHT_KEYS[] = { "low", "high" };
+	const char* const SIDE_KEYS[] = { "left", "right" };
 	const char* const PATTERN_KEYS[] = { "random", "row", "column", "cross", "checker", "ring" };
 	const char* const CARD_KEYS[] = { "start", "last30", "clear" };
 
@@ -92,8 +93,7 @@ void TimelineEvent::ToJson(nlohmann::json& json) const
 		break;
 	case TIMELINE_EVENT_TYPE::PILLAR:
 		json["direction"] = ToKeyOrRandom(DIRECTION_KEYS, 4, direction);
-		json["lane"] = lane;
-		json["endLane"] = endLane;
+		json["side"] = ToKeyOrRandom(SIDE_KEYS, 2, side);
 		break;
 	case TIMELINE_EVENT_TYPE::LIGHT_WALL:
 		json["direction"] = ToKeyOrRandom(DIRECTION_KEYS, 4, direction);
@@ -142,7 +142,7 @@ void TimelineEvent::FromJson(const nlohmann::json& json)
 	ReadKeyOrRandom(json, "direction", DIRECTION_KEYS, 4, direction);
 	ReadKeyOrRandom(json, "height", HEIGHT_KEYS, 2, height);
 	lane = std::clamp(json.value("lane", lane), -1, 2);
-	endLane = std::clamp(json.value("endLane", endLane), -1, 2);
+	ReadKeyOrRandom(json, "side", SIDE_KEYS, 2, side);
 	if (json.contains("pattern") && json["pattern"].is_string())
 	{
 		pattern = FindKey(PATTERN_KEYS, 6, json["pattern"].get<std::string>(), 0);
@@ -170,7 +170,7 @@ std::string TimelineEvent::Describe() const
 		std::snprintf(buffer, sizeof(buffer), "%s %s", ToKeyOrRandom(DIRECTION_KEYS, 4, direction), ToKeyOrRandom(HEIGHT_KEYS, 2, height));
 		break;
 	case TIMELINE_EVENT_TYPE::PILLAR:
-		std::snprintf(buffer, sizeof(buffer), "%s 列 %d → %d", ToKeyOrRandom(DIRECTION_KEYS, 4, direction), lane, endLane);
+		std::snprintf(buffer, sizeof(buffer), "%s 入る側 %s", ToKeyOrRandom(DIRECTION_KEYS, 4, direction), ToKeyOrRandom(SIDE_KEYS, 2, side));
 		break;
 	case TIMELINE_EVENT_TYPE::LIGHT_WALL:
 		std::snprintf(buffer, sizeof(buffer), "%s 列 %d %s", ToKeyOrRandom(DIRECTION_KEYS, 4, direction), lane, ToKeyOrRandom(HEIGHT_KEYS, 2, height));

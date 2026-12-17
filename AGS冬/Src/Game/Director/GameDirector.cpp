@@ -357,9 +357,8 @@ void GameDirector::Fire(const TimelineEvent& timelineEvent)
 	case TIMELINE_EVENT_TYPE::PILLAR:
 		if (gimmicks != nullptr)
 		{
-			const float startSide = GimmickSpawner::GetLaneSide(PickIfRandom(timelineEvent.lane, LANE_COUNT));
-			const float endSide = GimmickSpawner::GetLaneSide(PickIfRandom(timelineEvent.endLane, LANE_COUNT));
-			gimmicks->SpawnPillar(direction, startSide, endSide, options);
+			const PILLAR_SIDE enterSide = static_cast<PILLAR_SIDE>(PickIfRandom(timelineEvent.side, static_cast<int>(PILLAR_SIDE::COUNT)));
+			gimmicks->SpawnPillar(direction, enterSide, options);
 		}
 		break;
 	case TIMELINE_EVENT_TYPE::LIGHT_WALL:
@@ -544,6 +543,7 @@ void GameDirector::DrawEventEditor(TimelineEvent& timelineEvent)
 	const char* directionNames[] = { "ばらばら", "左 → 右", "右 → 左", "手前 → 奥", "奥 → 手前" };
 	const char* heightNames[] = { "ばらばら", "低い / 下", "高い / 上" };
 	const char* laneNames[] = { "ばらばら", "左の列", "真ん中の列", "右の列" };
+	const char* sideNames[] = { "ばらばら", "左から", "右から" };
 	const char* patternNames[] = { "ばらばら", "横 1 列", "縦 1 列", "十字", "市松", "外周" };
 	const char* cardNames[] = { "START", "LAST 30", "CLEAR" };
 
@@ -576,8 +576,7 @@ void GameDirector::DrawEventEditor(TimelineEvent& timelineEvent)
 		break;
 	case TIMELINE_EVENT_TYPE::PILLAR:
 		comboWithRandom("向き", timelineEvent.direction, directionNames, 4);
-		comboWithRandom("出る列", timelineEvent.lane, laneNames, 3);
-		comboWithRandom("抜ける列", timelineEvent.endLane, laneNames, 3);
+		comboWithRandom("入る側", timelineEvent.side, sideNames, 2);
 		break;
 	case TIMELINE_EVENT_TYPE::LIGHT_WALL:
 		comboWithRandom("向き", timelineEvent.direction, directionNames, 4);

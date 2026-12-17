@@ -159,6 +159,11 @@ void Panel::ShowWarning(const Color& color, float duration)
 	warningPhase_ = 0.0f;
 }
 
+bool Panel::IsWarning() const
+{
+	return warningTime_ > 0.0f;
+}
+
 void Panel::ClearWarning()
 {
 	warningTime_ = 0.0f;

@@ -76,11 +76,10 @@ public:
 	/// <summary>
 	/// 縦レーザー（光の柱）を出す
 	/// </summary>
-	/// <param name="direction">進む向き</param>
-	/// <param name="startSide">出てくるときの横の位置（m）</param>
-	/// <param name="endSide">抜けるときの横の位置（m）</param>
+	/// <param name="direction">迫ってくる向き（横切る向きは、これと直角になる）</param>
+	/// <param name="enterSide">最初に入ってくる側</param>
 	/// <param name="options">難しさの倍率</param>
-	void SpawnPillar(SWEEP_DIRECTION direction, float startSide, float endSide, const SpawnOptions& options = SpawnOptions());
+	void SpawnPillar(SWEEP_DIRECTION direction, PILLAR_SIDE enterSide, const SpawnOptions& options = SpawnOptions());
 
 	/// <summary>
 	/// 光の壁を出す
@@ -203,6 +202,12 @@ private:
 	float PickLane();
 
 	/// <summary>
+	/// ばらばらに選んだ、縦レーザーが入ってくる側
+	/// </summary>
+	/// <returns>側</returns>
+	PILLAR_SIDE PickPillarSide();
+
+	/// <summary>
 	/// 消えたギミックを一覧から外す
 	/// </summary>
 	void RemoveFinished();
@@ -230,6 +235,6 @@ private:
 	// ImGui で選ぶ値
 	int debugDirection_ = 0;
 	int debugLane_ = 1;
-	int debugEndLane_ = 0;
+	int debugPillarSide_ = 0;
 	int debugPattern_ = 0;
 };
