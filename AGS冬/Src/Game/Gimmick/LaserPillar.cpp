@@ -1,5 +1,6 @@
 ﻿#include "Game/Gimmick/LaserPillar.h"
 
+#include <cmath>
 #include <vector>
 #include "Engine/Audio/AudioSource.h"
 #include "Engine/Core/Resources.h"
@@ -25,6 +26,15 @@ namespace
 	// 明るさ
 	constexpr float PILLAR_INTENSITY = 2.4f;
 
+	// 床の中心から端までの長さ（m。パネル 3 枚の半分）
+	constexpr float FLOOR_HALF_WIDTH = PanelGrid::SPACING * 1.5f;
+
+	// 1 往復の間に進む距離の下限（m。0 で割らないように）
+	constexpr float MIN_SWAY_LENGTH = 1.0f;
+
+	// 1 往復分の角度（ラジアン）
+	constexpr float FULL_CIRCLE = 6.2831853f;
+
 	// マテリアルの値の名前
 	constexpr const char* CHARGE = "_Charge";
 	constexpr const char* INTENSITY = "_Intensity";
@@ -39,8 +49,14 @@ LaserPillar::LaserPillar(const GimmickContext& context, const PillarSettings& se
 	SetTimes(settings_.warningTime, FADE_TIME);
 	const Vector3 forward = ToVector(direction_);
 	const Vector3 side = ToSideVector(direction_);
-	start_ = forward * -GetSpawnDistance() + side * startSide;
-	end_ = forward * GetSpawnDistance() + side * endSide;
+	// 往復しても床からはみ出さないように、往復の中心を内側へ寄せる
+	const float centerLimit = Mathf::Max(FLOOR_HALF_WIDTH - settings_.swayWidth - settings_.radius, 0.0f);
+	const float startCenter = Mathf::Clamp(startSide, -centerLimit, centerLimit);
+	const float endCenter = Mathf::Clamp(endSide, -centerLimit, centerLimit);
+	start_ = forward * -GetSpawnDistance() + side * startCenter;
+	end_ = forward * GetSpawnDistance() + side * endCenter;
+	// 最初は床の内側へ動く（左右の列から 2 本同時に出すと、左右対称に動く）
+	swaySign_ = startCenter > 0.0f ? -1.0f : 1.0f;
 	pathLength_ = Mathf::Max((end_ - start_).Magnitude(), 0.01f);
 }
 
@@ -152,7 +168,10 @@ void LaserPillar::UpdateFinish(float progress, float deltaTime)
 
 Vector3 LaserPillar::GetPathPoint(float t) const
 {
-	return Vector3::Lerp(start_, end_, Mathf::Clamp01(t));
+	const float rate = Mathf::Clamp01(t);
+	const float phase = rate * pathLength_ / Mathf::Max(settings_.swayLength, MIN_SWAY_LENGTH) * FULL_CIRCLE;
+	const float sway = std::sin(phase) * settings_.swayWidth * swaySign_;
+	return Vector3::Lerp(start_, end_, rate) + ToSideVector(direction_) * sway;
 }
 
 void LaserPillar::ApplyCharge(float charge, float intensityScale)

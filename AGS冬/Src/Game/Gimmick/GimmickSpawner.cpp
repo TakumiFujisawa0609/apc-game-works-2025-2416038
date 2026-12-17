@@ -200,7 +200,9 @@ void GimmickSpawner::OnInspectorGUI()
 	{
 		ImGui::PushID("Pillar");
 		ImGui::SliderFloat("予告(秒)", &pillarSettings_.warningTime, 0.3f, 4.0f);
-		ImGui::SliderFloat("速さ(m/秒)", &pillarSettings_.speed, 1.0f, 15.0f);
+		ImGui::SliderFloat("迫る速さ(m/秒)", &pillarSettings_.speed, 1.0f, 15.0f);
+		ImGui::SliderFloat("往復の幅(片側 m)", &pillarSettings_.swayWidth, 0.0f, 8.0f);
+		ImGui::SliderFloat("1 往復で進む距離(m)", &pillarSettings_.swayLength, 3.0f, 30.0f);
 		ImGui::SliderFloat("半径(m)", &pillarSettings_.radius, 0.1f, 1.5f);
 		ImGui::SliderFloat("高さ(m)", &pillarSettings_.height, 3.0f, 15.0f);
 		ImGui::SliderFloat("吹き飛ばし", &pillarSettings_.knockback, 0.0f, 20.0f);
@@ -283,6 +285,8 @@ void GimmickSpawner::ToJson(nlohmann::json& json) const
 	json["pillar"] = {
 		{ "warningTime", pillarSettings_.warningTime },
 		{ "speed", pillarSettings_.speed },
+		{ "swayWidth", pillarSettings_.swayWidth },
+		{ "swayLength", pillarSettings_.swayLength },
 		{ "radius", pillarSettings_.radius },
 		{ "height", pillarSettings_.height },
 		{ "knockback", pillarSettings_.knockback },
@@ -352,6 +356,8 @@ void GimmickSpawner::FromJson(const nlohmann::json& json)
 		const nlohmann::json& pillar = json["pillar"];
 		ReadFloat(pillar, "warningTime", pillarSettings_.warningTime);
 		ReadFloat(pillar, "speed", pillarSettings_.speed);
+		ReadFloat(pillar, "swayWidth", pillarSettings_.swayWidth);
+		ReadFloat(pillar, "swayLength", pillarSettings_.swayLength);
 		ReadFloat(pillar, "radius", pillarSettings_.radius);
 		ReadFloat(pillar, "height", pillarSettings_.height);
 		ReadFloat(pillar, "knockback", pillarSettings_.knockback);
@@ -549,10 +555,10 @@ void GimmickSpawner::SpawnDemoStep()
 		break;
 	case DEMO_STEP::TWO_PILLARS:
 	{
-		// 2 本の柱は同じ向きから、別の列を通す（間をすり抜けられるように）
+		// 2 本の柱は同じ向きから、左右の列で対称に往復させる（真ん中をすり抜けられるように）
 		const SWEEP_DIRECTION direction = PickDirection();
-		SpawnPillar(direction, LANES[0], LANES[1]);
-		SpawnPillar(direction, LANES[2], LANES[1] + PanelGrid::SPACING * 0.5f);
+		SpawnPillar(direction, LANES[0], LANES[0]);
+		SpawnPillar(direction, LANES[2], LANES[2]);
 		break;
 	}
 	case DEMO_STEP::QUIZ:
