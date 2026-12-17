@@ -39,7 +39,6 @@ namespace
 	const char* const ALL_CARDS[] = { WEIGHT_CARD, LASER_CARD, PILLAR_CARD, LIGHT_WALL_CARD, DISCHARGE_CARD, BALL_CARD, BLACKOUT_CARD, COMMERCIAL_CARD, START_CARD, LAST_30_CARD, CLEAR_CARD };
 
 	// 画面の真ん中に出す文字の色
-	const Color COMMERCIAL_COLOR = Color(0.55f, 0.9f, 1.0f);
 	const Color BLACKOUT_COLOR = Color(1.0f, 0.85f, 0.3f);
 
 	// 画面の真ん中に出す文字の時間（秒）
@@ -401,10 +400,6 @@ void GameDirector::Fire(const TimelineEvent& timelineEvent)
 	case TIMELINE_EVENT_TYPE::COMMERCIAL:
 		commercialTime_ = Mathf::Max(timelineEvent.duration, 0.1f);
 		commercialTimer_ = commercialTime_;
-		if (context_.hud != nullptr)
-		{
-			context_.hud->ShowMessage("CM", COMMERCIAL_COLOR, MESSAGE_TIME, "ひと休み。CM のあいだは何も来ない");
-		}
 		break;
 	case TIMELINE_EVENT_TYPE::TV_CARD:
 	case TIMELINE_EVENT_TYPE::COUNT:
